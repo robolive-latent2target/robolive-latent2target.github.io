@@ -530,7 +530,8 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
                   background: #fdecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.5 4.5l5 5M9.5 4.5l-5 5' stroke='%23e0452e' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat }
 
 .nos.yes { margin-top: 6px }
-.nos.yes li::before { background: #e6f4ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.3l2 2 4-4.6' fill='none' stroke='%232f8a62' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat }
+.nos.yes li { color: #1f6b47; background: #effaf3; border-color: #bfe5cf }
+.nos.yes li::before { width: 15px; height: 15px; background: #2f9e64 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.8 7.2l2.2 2.2 4.3-4.8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 15px no-repeat }
 
 .authors a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .25s, color .2s }
 .authors a:hover { color: var(--blue); background-size: 100% 1.5px }
