@@ -4,7 +4,7 @@
   "beat": 0.5,
   "_doc": "Scenes in seconds. Real shots are timed in beats: a shot lasts beats*beat s and plays source seconds [from, from + beats*beat*speed]. Sim clips fill named slots in the sim scene from t0 to t1 (seconds); a slot shows its still while src is null. focus/at/track coordinates are source pixels. Music hits are read from this file.",
   "scenes": [["title", 0, 5], ["problem", 5, 11], ["method", 11, 19], ["sim", 19, 27], ["real", 27, 53], ["end", 53, 60]],
-  "dirs": {"real": "~/bl61/workspace/robolive_demo", "sim": "assets/video/sim"},
+  "dirs": {"real": "~/bl61/workspace/robolive_demo", "sim": "assets/video/sim", "sim_v317h": "video/sim_v317h"},
   "tasks": {
     "cube": {"n": 1, "title": "Put the blue cube in the bowl"},
     "corn": {"n": 2, "title": "Put the corn in the bowl"},

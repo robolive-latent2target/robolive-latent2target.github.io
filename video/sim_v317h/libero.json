@@ -1,0 +1,58 @@
+[
+ {
+  "file": "libero_goal_t1.mp4",
+  "suite": "libero_goal",
+  "instruction": "put the bowl on the stove",
+  "success": true,
+  "time_to_success_s": 7.55
+ },
+ {
+  "file": "libero_goal_lan_t6.mp4",
+  "suite": "libero_goal_lan",
+  "instruction": "place the cream cheese inside the bowl",
+  "success": true,
+  "time_to_success_s": 7.55
+ },
+ {
+  "file": "libero_goal_swap_t7.mp4",
+  "suite": "libero_goal_swap",
+  "instruction": "Turn on the stove",
+  "success": true,
+  "time_to_success_s": 6.05
+ },
+ {
+  "file": "libero_goal_task_t2.mp4",
+  "suite": "libero_goal_task",
+  "instruction": "put the wine bottle in the bowl",
+  "success": true,
+  "time_to_success_s": 12.55
+ },
+ {
+  "file": "libero_object_t9.mp4",
+  "suite": "libero_object",
+  "instruction": "pick up the orange juice and place it in the basket",
+  "success": true,
+  "time_to_success_s": 8.55
+ },
+ {
+  "file": "libero_object_lan_t5.mp4",
+  "suite": "libero_object_lan",
+  "instruction": "pick tomato sauce and put it in basket",
+  "success": true,
+  "time_to_success_s": 9.05
+ },
+ {
+  "file": "libero_spatial_t5.mp4",
+  "suite": "libero_spatial",
+  "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+  "success": true,
+  "time_to_success_s": 7.55
+ },
+ {
+  "file": "libero_spatial_lan_t7.mp4",
+  "suite": "libero_spatial_lan",
+  "instruction": "lift bowl from stove and set on plate",
+  "success": true,
+  "time_to_success_s": 9.05
+ }
+]

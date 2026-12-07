@@ -1,0 +1,44 @@
+[
+ {
+  "file": "carousel_00_yellow_bowl_to_plate-x1-s0.mp4",
+  "instruction": "pick up the yellow bowl from the rotating platform and place it on the plate",
+  "success": true,
+  "speed": "x1",
+  "steps": 799
+ },
+ {
+  "file": "carousel_03_alphabet_soup_to_basket-x1.5-s0.mp4",
+  "instruction": "pick up the alphabet soup from the rotating platform and place it in the basket",
+  "success": true,
+  "speed": "x1.5",
+  "steps": 137
+ },
+ {
+  "file": "carousel_04_cream_cheese_to_red_basket-x0.5-s0.mp4",
+  "instruction": "pick up the cream cheese from the rotating platform and place it in the red basket",
+  "success": true,
+  "speed": "x0.5",
+  "steps": 477
+ },
+ {
+  "file": "conveyor_01_alphabet_soup_to_basket-x1-s0.mp4",
+  "instruction": "pick up the alphabet soup from the conveyor belt and place it in the basket",
+  "success": true,
+  "speed": "x1",
+  "steps": 133
+ },
+ {
+  "file": "conveyor_04_tomato_sauce_to_basket-x1-s0.mp4",
+  "instruction": "pick up the tomato sauce from the conveyor belt and place it in the basket",
+  "success": true,
+  "speed": "x1",
+  "steps": 545
+ },
+ {
+  "file": "conveyor_07_green_butter_to_red_basket-x1-s0.mp4",
+  "instruction": "pick up the green butter from the conveyor belt and place it in the red basket",
+  "success": true,
+  "speed": "x1",
+  "steps": 322
+ }
+]

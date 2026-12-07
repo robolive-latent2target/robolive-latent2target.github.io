@@ -379,7 +379,7 @@ getJSON('assets/video/sim/moving.json').then(list => {
   list.forEach((r, i) => {
     const name = r.file.replace('.mp4', ''), kind = name.split('_')[0]
     const c = vcard({ src: 'assets/video/sim/' + r.file, poster: `assets/img/sim/${name}.jpg`, tags: [[kind], ['object ' + r.speed.replace('x', '×'), 'v'], ['video 1×']],
-      text: r.instruction, foot: 'solved', auto: true })
+      text: r.instruction, foot: `solved in ${r.time_to_success_s} s`, auto: true })
     c.classList.add('reveal'); c.style.setProperty('--d', (i % 3) * .07 + 's'); box.appendChild(c); io.observe(c)
   })
 }).catch(() => {})

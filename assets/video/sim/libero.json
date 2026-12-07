@@ -1,58 +1,58 @@
 [
  {
-  "file": "libero_goal_t1.mp4",
-  "suite": "libero_goal",
-  "instruction": "put the bowl on the stove",
-  "success": true,
-  "time_to_success_s": 7.55
- },
- {
-  "file": "libero_goal_lan_t6.mp4",
-  "suite": "libero_goal_lan",
-  "instruction": "place the cream cheese inside the bowl",
-  "success": true,
-  "time_to_success_s": 7.55
- },
- {
-  "file": "libero_goal_swap_t7.mp4",
-  "suite": "libero_goal_swap",
-  "instruction": "Turn on the stove",
-  "success": true,
-  "time_to_success_s": 6.05
- },
- {
-  "file": "libero_goal_task_t2.mp4",
-  "suite": "libero_goal_task",
-  "instruction": "put the wine bottle in the bowl",
-  "success": true,
-  "time_to_success_s": 12.55
- },
- {
-  "file": "libero_object_t9.mp4",
-  "suite": "libero_object",
-  "instruction": "pick up the orange juice and place it in the basket",
-  "success": true,
-  "time_to_success_s": 8.55
- },
- {
-  "file": "libero_object_lan_t5.mp4",
-  "suite": "libero_object_lan",
-  "instruction": "pick tomato sauce and put it in basket",
-  "success": true,
-  "time_to_success_s": 9.05
- },
- {
-  "file": "libero_spatial_t5.mp4",
+  "file": "libero_spatial_t2_s1.mp4",
   "suite": "libero_spatial",
-  "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+  "instruction": "pick up the black bowl from table center and place it on the plate",
   "success": true,
-  "time_to_success_s": 7.55
+  "time_to_success_s": 9.6
  },
  {
-  "file": "libero_spatial_lan_t7.mp4",
+  "file": "libero_spatial_lan_t3_s1.mp4",
   "suite": "libero_spatial_lan",
-  "instruction": "lift bowl from stove and set on plate",
+  "instruction": "lift black bowl from cookie box and put it on plate",
   "success": true,
-  "time_to_success_s": 9.05
+  "time_to_success_s": 9.1
+ },
+ {
+  "file": "libero_spatial_swap_t5_s1.mp4",
+  "suite": "libero_spatial_swap",
+  "instruction": "Pick the akita black bowl on the ramekin and place it on the plate",
+  "success": true,
+  "time_to_success_s": 9.6
+ },
+ {
+  "file": "libero_object_t5_s2.mp4",
+  "suite": "libero_object",
+  "instruction": "pick up the tomato sauce and place it in the basket",
+  "success": true,
+  "time_to_success_s": 10.1
+ },
+ {
+  "file": "libero_object_lan_t8_s1.mp4",
+  "suite": "libero_object_lan",
+  "instruction": "lift chocolate pudding and put it in basket",
+  "success": true,
+  "time_to_success_s": 10.1
+ },
+ {
+  "file": "libero_object_swap_t6_s1.mp4",
+  "suite": "libero_object_swap",
+  "instruction": "Pick the butter and place it in the basket",
+  "success": true,
+  "time_to_success_s": 9.6
+ },
+ {
+  "file": "libero_goal_t6_s1.mp4",
+  "suite": "libero_goal",
+  "instruction": "put the cream cheese in the bowl",
+  "success": true,
+  "time_to_success_s": 12.1
+ },
+ {
+  "file": "libero_goal_lan_t0_s1.mp4",
+  "suite": "libero_goal_lan",
+  "instruction": "open the cabinet's middle drawer",
+  "success": true,
+  "time_to_success_s": 7.1
  }
 ]
