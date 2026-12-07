@@ -384,6 +384,16 @@ getJSON('assets/video/sim/moving.json').then(list => {
   })
 }).catch(() => {})
 
+getJSON('assets/video/robolab/robolab.json').then(list => {
+  const box = $('#rlVideos')
+  list.forEach((r, i) => {
+    const name = r.file.replace('.mp4', '')
+    const c = vcard({ src: 'assets/video/robolab/' + r.file, poster: `assets/img/robolab/${name}.jpg`, tags: [['RoboLab'], ['sim time', 'v']],
+      text: r.instruction, foot: `solved in ${r.time_to_success_s} s`, auto: true })
+    c.classList.add('reveal'); c.style.setProperty('--d', (i % 3) * .07 + 's'); box.appendChild(c); io.observe(c)
+  })
+}).catch(() => {})
+
 /* ------------------------------------------------------------------ loops: three live tracks */
 ;(function loops() {
   const L = $$('.loop')

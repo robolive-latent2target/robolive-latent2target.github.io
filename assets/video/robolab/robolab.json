@@ -1,0 +1,44 @@
+[
+ {
+  "file": "YogurtInBowlTask.mp4",
+  "task": "YogurtInBowlTask",
+  "instruction": "Put the small red yogurt in the red bowl",
+  "success": true,
+  "time_to_success_s": 12.9
+ },
+ {
+  "file": "MustardInLeftBinTask.mp4",
+  "task": "MustardInLeftBinTask",
+  "instruction": "Put the mustard in the left bin",
+  "success": true,
+  "time_to_success_s": 13.5
+ },
+ {
+  "file": "FoodPacking1CansTask.mp4",
+  "task": "FoodPacking1CansTask",
+  "instruction": "Pack canned foods into the bin",
+  "success": true,
+  "time_to_success_s": 12.7
+ },
+ {
+  "file": "ToyInBinTask.mp4",
+  "task": "ToyInBinTask",
+  "instruction": "Put the lizard away in the bin",
+  "success": true,
+  "time_to_success_s": 17.1
+ },
+ {
+  "file": "AppleAndYogurtInBowlTask.mp4",
+  "task": "AppleAndYogurtInBowlTask",
+  "instruction": "Put the apple and yogurt in the bowl",
+  "success": true,
+  "time_to_success_s": 26.5
+ },
+ {
+  "file": "RubiksCubeThenBananaTask.mp4",
+  "task": "RubiksCubeThenBananaTask",
+  "instruction": "Put the cube then the banana in the bowl",
+  "success": true,
+  "time_to_success_s": 56.9
+ }
+]
