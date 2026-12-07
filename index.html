@@ -51,6 +51,9 @@
       <ul class="nos reveal" aria-label="What RoboLive does without">
         <li>No code generation</li><li>No learned policy</li><li>No VLA as a tool</li><li>No SAM&nbsp;3</li><li>No IK solver</li>
       </ul>
+      <ul class="nos yes reveal" aria-label="What RoboLive does">
+        <li>Real time, 20&nbsp;Hz</li><li>Frozen Qwen VLM</li><li>Zero-shot sim to real</li><li>Moving objects</li>
+      </ul>
       <p class="authors reveal">
         <a href="https://bingxuanli.com" target="_blank" rel="noopener">Bingxuan Li</a><a href="https://wyzhgxy.github.io" target="_blank" rel="noopener">Yizhuo Wu</a><a href="https://song-siqi.github.io" target="_blank" rel="noopener">Siqi Song</a><a href="https://yangrui2015.github.io" target="_blank" rel="noopener">Rui Yang</a><a href="https://tongzhang-ml.org/" target="_blank" rel="noopener">Tong Zhang</a><a href="https://huan-zhang.com/" target="_blank" rel="noopener">Huan Zhang</a>
       </p>
@@ -122,7 +125,7 @@
       </div>
       <div class="race-bars" id="raceBars"></div>
     </div>
-    <p class="note">Success counts when the goal first holds within the budget. RoboLive: mean of three runs. CaPtain is run once per budget and told its budget. Dots mark measured budgets (MotorMind has no 400 s run). Hover the chart for measured values. The bars read the cursor, interpolated on a log time axis between measured budgets.</p>
+    <p class="note">Success counts when the goal first holds within the budget. RoboLive: mean of three runs. CaPtain is run once per budget and told its budget. Dots mark measured budgets (MotorMind has no 400 s run). Hover the chart for measured values.</p>
   </div>
   <div class="duo">
     <div class="card reveal">
@@ -151,7 +154,7 @@
   <div class="sec-head reveal">
     <p class="kicker"><span class="kn">03</span>Moving objects</p>
     <h2>When the world moves during a model call, stopping is failing.</h2>
-    <p class="lede">20 conveyor and carousel tasks, with targets at 1.5 to 3.8&nbsp;cm/s at nominal speed. Every agentic baseline solves none of the moving episodes, and neither does DynamicVLA.</p>
+    <p class="lede">20 conveyor and carousel tasks, with targets at 1.5 to 3.8&nbsp;cm/s at nominal speed. No agentic baseline solves a moving episode, and neither does DynamicVLA.</p>
   </div>
   <div class="mov-videos" id="movVideos"></div>
   <p class="note reveal">Videos play at 1&times; speed, in real time. All four objects move at the nominal &times;1 speed. Left: scene camera. Right: wrist camera.</p>
@@ -172,7 +175,7 @@
     <p class="lede">RoboLab tasks run in Isaac Sim, a different simulator from LIBERO, with the same RoboLive. Click a clip to open it.</p>
   </div>
   <div class="mov-videos rl-videos" id="rlVideos"></div>
-  <p class="note reveal">Unedited rollouts of the current RoboLive. Clips play at simulated time, since Isaac Sim runs slower than real time. Left: scene camera. Right: wrist camera.</p>
+  <p class="note reveal">Unedited RoboLive rollouts. Clips play at simulated time, since Isaac Sim runs slower than real time. Left: scene camera. Right: wrist camera.</p>
 </section>
 
 <section class="section" id="rollouts">
@@ -186,8 +189,8 @@
     <div class="seg" data-f="var" aria-label="Variant"><button class="on" data-v="all">all variants</button><button data-v="base">base</button><button data-v="lan">lan</button><button data-v="swap">swap</button></div>
   </div>
   <div class="gallery" id="gallery"></div>
-  <p class="gal-empty" id="galEmpty" hidden>No clip in this combination yet. Pick another suite or variant.</p>
-  <p class="note reveal">Unedited rollouts of the current RoboLive. Left: scene camera. Right: wrist camera.</p>
+  <p class="gal-empty" id="galEmpty" hidden>No clip in this combination. Pick another suite or variant.</p>
+  <p class="note reveal">Unedited RoboLive rollouts. Left: scene camera. Right: wrist camera.</p>
 </section>
 
 <section class="section tint" id="probe">
