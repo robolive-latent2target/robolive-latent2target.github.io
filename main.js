@@ -143,11 +143,11 @@ $$('section[id]').forEach(s => spy.observe(s))
 
 /* ------------------------------------------------------------------ hero: real-robot loops */
 const HERO = [ // true playback speed of each sped-up loop
-  { k: 'cube', s: '2', t: 'Blue cube into the bowl while a person moves the cube' },
-  { k: 'corn', s: '3', t: 'Corn into the bowl, moved by hand' },
-  { k: 'point', s: '2.75', t: 'Point the T block toward the battery, battery moved by hand' },
-  { k: 'rotate', s: '2.875', t: 'Rotate the T block' },
-  { k: 'push', s: '1.625', t: 'Push the battery' },
+  { k: 'cube', s: '1', t: 'Blue cube into the bowl while a person moves the cube' },
+  { k: 'corn', s: '1', t: 'Corn into the bowl while a person moves the corn' },
+  { k: 'point', s: '1', t: 'Point the T block toward the battery, battery moved by hand' },
+  { k: 'rotate', s: '1', t: 'Rotate the T block' },
+  { k: 'push', s: '1', t: 'Push the battery' },
 ]
 ;(function heroClips() {
   const v = $('#rigVideo'), strip = $('#rigStrip'), scrub = $('#rigScrub'), rig = $('#rig')
@@ -165,7 +165,7 @@ const HERO = [ // true playback speed of each sped-up loop
       if (play && onScreen) v.play().catch(() => {})
       v.classList.remove('fading')
     }, reduced ? 0 : 180)
-    $('#rigSpeed').textContent = h.s + '× speed'
+    $('#rigSpeed').textContent = h.s === '1' ? 'real time, 1×' : h.s + '× speed'
     $('#rigTitle').textContent = h.t
   }
   btns.forEach(b => {
