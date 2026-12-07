@@ -1,0 +1,66 @@
+[
+ {
+  "i": 1,
+  "t": 0.35,
+  "phase": "reach",
+  "goal": "grasp",
+  "thing": "bowl",
+  "view": "wrist"
+ },
+ {
+  "i": 7,
+  "t": 1.9,
+  "phase": "reach",
+  "goal": "grasp",
+  "thing": "bowl",
+  "view": "wrist"
+ },
+ {
+  "i": 9,
+  "t": 2.6,
+  "phase": "descend",
+  "goal": "grasp",
+  "thing": "bowl",
+  "view": "wrist"
+ },
+ {
+  "i": 15,
+  "t": 4.25,
+  "phase": "descend",
+  "goal": "grasp",
+  "thing": "bowl",
+  "view": "wrist"
+ },
+ {
+  "i": 16,
+  "t": 4.5,
+  "phase": "descend",
+  "goal": "grasp",
+  "thing": "bowl",
+  "view": "wrist"
+ },
+ {
+  "i": 18,
+  "t": 6.5,
+  "phase": "carry",
+  "goal": "place",
+  "thing": "stove",
+  "view": "scene"
+ },
+ {
+  "i": 21,
+  "t": 7.4,
+  "phase": "carry",
+  "goal": "place",
+  "thing": "stove",
+  "view": "scene"
+ },
+ {
+  "i": 24,
+  "t": 8.3,
+  "phase": "lower",
+  "goal": "place",
+  "thing": "stove",
+  "view": "scene"
+ }
+]
