@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "duration": 60,
+  "real": [
+    {"task": "cube", "n": 1, "title": "Put the blue cube in the bowl", "parts": [
+      {"src": "IMG_7954.MOV", "from": 7, "to": 17, "speed": 2.5, "caption": "A person moves the cube. RoboLive re-targets on the fly."},
+      {"src": "IMG_7954.MOV", "from": 41, "to": 46, "speed": 2.5, "caption": "In the bowl, among five distractors."}]},
+    {"task": "corn", "n": 2, "title": "Put the corn in the bowl", "parts": [
+      {"src": "IMG_7962.MOV", "from": 4, "to": 10, "speed": 2.0, "caption": "The corn is taken away mid-reach."},
+      {"src": "IMG_7962.MOV", "from": 44, "to": 51, "speed": 2.333, "caption": "Moved twice by hand, still placed."}]},
+    {"task": "push", "n": 3, "title": "Push the battery", "parts": [
+      {"src": "IMG_7959.MOV", "from": 16, "to": 25, "speed": 2.25, "caption": "Pushing, a motion block beyond pick and place."}]},
+    {"task": "rotate", "n": 4, "title": "Rotate the T block", "parts": [
+      {"src": "IMG_7968.MOV", "from": 10, "to": 31, "speed": 5.25, "caption": "Turning a flat, symmetric object."}]},
+    {"task": "point", "n": 5, "title": "Point the T block toward the battery", "parts": [
+      {"src": "IMG_7975.mov", "from": 16, "to": 24, "speed": 2.0, "caption": "A person moves the battery. The arm re-aims."},
+      {"src": "IMG_7975.mov", "from": 30, "to": 37, "speed": 3.5, "caption": "A relational goal, read from attention."}]}
+  ],
+  "real_start": 27
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboLive: Real-Time Robot Manipulation with VLMs through Latent Grounding</title>
+<meta name="description" content="RoboLive reads action targets from a frozen VLM's attention, so the robot keeps moving while the model thinks. 6 to 30 times faster than agentic baselines on LIBERO-PRO, zero-shot on a real xArm6.">
+<meta property="og:title" content="RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding">
+<meta property="og:description" content="The robot keeps moving while the model thinks.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><span class="pulse-dot"></span>RoboLive</a>
+  <div class="nav-links">
+    <a href="#race">Results</a>
+    <a href="#how">Method</a>
+    <a href="#probe">Latent2Target</a>
+    <a href="#real">Real robot</a>
+    <a href="#moving">Moving objects</a>
+    <a href="#cite">Cite</a>
+  </div>
+  <div class="nav-clock mono" title="This page's own 20 Hz control clock"><span id="navTick">0000</span> ticks</div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow reveal">RSS 2027 submission &middot; arXiv preprint</p>
+    <h1 class="title reveal"><span class="word">Robo</span><span class="word live">Live</span></h1>
+    <p class="subtitle reveal">Real-Time Robot Manipulation with Vision Language Models through Latent Grounding</p>
+    <p class="hook reveal">The robot keeps moving <span class="hl">while the model thinks.</span></p>
+    <p class="authors reveal">
+      <span>Bingxuan Li</span><span>Yizhuo Wu</span><span>Siqi Song</span><span>Rui Yang</span><span>Tong Zhang</span><span>Huan Zhang</span>
+    </p>
+    <p class="affil reveal"><img src="assets/img/uiuc.png" alt="" onerror="this.remove()">University of Illinois Urbana-Champaign</p>
+    <div class="cta reveal">
+      <a class="btn dark" href="assets/paper/robolive.pdf"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Paper</a>
+      <a class="btn" href="#film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a>
+      <a class="btn" href="#cite"><svg viewBox="0 0 24 24"><path d="M7 7h4v4H7zM13 7h4v4h-4zM7 11c0 3-1 5-3 6M13 11c0 3-1 5-3 6"/></svg>BibTeX</a>
+      <span class="btn ghost" title="Code release coming soon"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Code soon</span>
+    </div>
+  </div>
+  <div class="lanes-legend reveal">
+    <span><i class="sw sw-or"></i>composition <b>at events</b></span>
+    <span><i class="sw sw-gr"></i>latent grounding <b>4&ndash;5 Hz</b></span>
+    <span><i class="sw sw-bl"></i>control <b>20 Hz</b></span>
+  </div>
+</header>
+
+<section class="film-wrap" id="film">
+  <div class="film reveal">
+    <video id="filmVideo" controls playsinline preload="metadata" poster="assets/img/film_poster.jpg">
+      <source src="assets/video/robolive_overview.mp4" type="video/mp4">
+    </video>
+  </div>
+  <dl class="stats" id="stats">
+    <div class="stat reveal"><dt>faster to succeed than agentic baselines</dt><dd><span class="count" data-to="30" data-prefix="6&ndash;">30</span>&times;</dd></div>
+    <div class="stat reveal"><dt>of LIBERO-PRO solved within 20 s, baselines 0%</dt><dd><span class="count" data-to="69">69</span>%</dd></div>
+    <div class="stat reveal"><dt>median time to success</dt><dd><span class="count" data-to="11.7" data-dec="1">11.7</span> s</dd></div>
+    <div class="stat reveal"><dt>of moving-object episodes solved, baselines 0%</dt><dd><span class="count" data-to="32.3" data-dec="1">32.3</span>%</dd></div>
+    <div class="stat reveal"><dt>real-robot data used</dt><dd>0</dd></div>
+  </dl>
+</section>
+
+<section class="section" id="race">
+  <div class="sec-head reveal">
+    <p class="kicker">01 &middot; The race against the clock</p>
+    <h2>Agents that stop to think lose the first minute.</h2>
+    <p class="lede">300 LIBERO-PRO episodes with the simulator <b>never paused</b> for the model. Drag the wall-clock budget, or press play and watch each method's success rate fill in as time passes.</p>
+  </div>
+  <div class="race reveal">
+    <div class="race-top">
+      <button class="play" id="racePlay" aria-label="Play the race"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="race-slider">
+        <input type="range" id="raceRange" min="0" max="1000" value="180" aria-label="Wall-clock budget">
+        <div class="race-ticks mono"><span>10 s</span><span>20 s</span><span>50 s</span><span>100 s</span><span>200 s</span><span>500 s</span></div>
+      </div>
+      <div class="race-clock mono"><span id="raceT">20</span><small> s budget</small></div>
+    </div>
+    <div class="race-bars" id="raceBars"></div>
+    <p class="note">Success counts when the goal first holds within the budget. RoboLive: mean of three runs. CaPtain is run once per budget and told its budget. Values between measured budgets are interpolated on a log time axis.</p>
+  </div>
+  <div class="duo">
+    <div class="card reveal">
+      <h3>Arm idle per success</h3>
+      <p class="muted">Seconds in which the arm neither moves nor changes its gripper command.</p>
+      <div class="hbars" id="idleBars"></div>
+    </div>
+    <div class="card reveal">
+      <h3>Decoded tokens per success</h3>
+      <p class="muted">Language-model output tokens spent for each solved episode (log scale).</p>
+      <div class="hbars" id="tokBars"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="how">
+  <div class="sec-head reveal">
+    <p class="kicker">02 &middot; How it works</p>
+    <h2>Three loops, three clocks, and none waits for another.</h2>
+    <p class="lede">The frozen VLM decides <em>what</em> to do only at events. Latent2Target reads <em>where</em> from the same VLM's attention four to five times per second. A 20&nbsp;Hz controller decides <em>how</em> and never stops.</p>
+  </div>
+  <div class="loops reveal" id="loops">
+    <div class="loop" data-k="0">
+      <div class="loop-label"><span class="n">1</span><div><b>Composition</b><small>at events</small></div></div>
+      <div class="loop-track"><canvas></canvas></div>
+      <div class="loop-desc">The VLM composes up to five motion blocks in one line of JSON, such as <code>[{"grasp": "black bowl"}, {"place": "plate"}]</code>. It is asked again only when a plan runs out or a block fails its check, and the next request goes out before the last block ends.</div>
+    </div>
+    <div class="loop" data-k="1">
+      <div class="loop-label"><span class="n">2</span><div><b>Latent2Target</b><small>4&ndash;5 Hz</small></div></div>
+      <div class="loop-track"><canvas></canvas></div>
+      <div class="loop-desc">One prefill of the same frozen VLM, no decoded tokens. A 0.22M-parameter probe turns the attention of the last prompt positions into the pixel of the current block's target, and depth lifts it to 3-D.</div>
+    </div>
+    <div class="loop" data-k="2">
+      <div class="loop-label"><span class="n">3</span><div><b>Execution</b><small>20 Hz</small></div></div>
+      <div class="loop-track"><canvas></canvas></div>
+      <div class="loop-desc">Every 50&nbsp;ms the controller moves a reference point toward the latest target and servoes the tool to it. A patch tracker follows the target between reads, and committed blocks are checked from the finger gap and depth.</div>
+    </div>
+  </div>
+  <figure class="fig zoomable reveal"><img src="assets/fig/method.png" alt="Overview of RoboLive"><figcaption>Overview of RoboLive. Click to enlarge.</figcaption></figure>
+</section>
+
+<section class="section" id="probe">
+  <div class="sec-head reveal">
+    <p class="kicker">03 &middot; Latent2Target</p>
+    <h2>The VLM already knows where. We just read it.</h2>
+    <p class="lede">After a single prefill, the frozen VLM's attention concentrates on the object a query refers to. The query follows the action, so the same object is a target during a grasp and the receptacle becomes the target during a place.</p>
+  </div>
+  <div class="probe-grid">
+    <div class="attn reveal">
+      <div class="attn-tabs" role="tablist">
+        <button class="on" data-q="0">grasp &middot; &ldquo;&hellip;to the <b>bowl</b>&rdquo;</button>
+        <button data-q="1">place &middot; &ldquo;&hellip;into the <b>stove</b>&rdquo;</button>
+      </div>
+      <div class="attn-stage">
+        <img class="attn-img on" src="assets/img/att_grasp.jpg" alt="Attention for the grasp query">
+        <img class="attn-img" src="assets/img/att_place.jpg" alt="Attention for the place query">
+        <div class="scan"></div>
+      </div>
+      <p class="muted">Attention of the frozen VLM after one prefill, with the simulator label as a star. 2,304 maps per view, 16&times;16 image tokens.</p>
+    </div>
+    <div class="ground reveal">
+      <div class="ground-head">
+        <h3>Grounding on 300 held-out frames</h3>
+        <div class="seg" id="groundSeg">
+          <button class="on" data-m="err">error</button><button data-m="hit">&lt; 4 cm</button><button data-m="inst">right instance</button><button data-m="time">time per read</button>
+        </div>
+      </div>
+      <div class="hbars tall" id="groundBars"></div>
+      <p class="muted" id="groundNote">Median 3-D error (mm), lower is better. SAM 3 finds no mask on 198 of 300 reads.</p>
+    </div>
+  </div>
+  <figure class="fig zoomable reveal"><img src="assets/fig/probe_training.png" alt="Training the Latent2Target probe"><figcaption>Training the probe: simulator-labelled reads, one prefill, a 0.22M-parameter convolutional head. Click to enlarge.</figcaption></figure>
+</section>
+
+<section class="section tint" id="real">
+  <div class="sec-head reveal">
+    <p class="kicker">04 &middot; Real robot, zero-shot</p>
+    <h2>Trained only in simulation. Deployed on an xArm6 as is.</h2>
+    <p class="lede">No real-robot data, no fine-tuning. People move the target mid-task and the robot follows. Pick a run.</p>
+  </div>
+  <div class="theater reveal">
+    <div class="theater-main">
+      <video id="theaterVideo" muted playsinline loop autoplay preload="metadata"></video>
+      <div class="theater-hud">
+        <span class="live-pill"><span class="pulse-dot"></span>real time</span>
+        <span class="mono" id="theaterTime">0.0 s</span>
+      </div>
+      <div class="theater-speed">
+        <button data-s="1" class="on">1&times;</button><button data-s="2">2&times;</button><button data-s="4">4&times;</button>
+      </div>
+    </div>
+    <div class="theater-side">
+      <h3 id="theaterTitle"></h3>
+      <p id="theaterText" class="muted"></p>
+      <ol class="moments" id="theaterMoments"></ol>
+    </div>
+  </div>
+  <div class="thumbs reveal" id="thumbs"></div>
+
+  <div class="card wide reveal">
+    <div class="ground-head">
+      <h3>Against stop-and-think agents on the same rig</h3>
+      <div class="seg" id="realSeg"><button class="on" data-m="wall">wall-clock time</button><button data-m="exec">execution time</button></div>
+    </div>
+    <div class="realtab" id="realTab"></div>
+    <p class="muted">Five trials per task, mean over successful trials. RoboLive succeeds in 24 of 25 trials and is 2.7 to 8.0 times faster than the fastest baseline. CaP-X completes no task within 1300 s.</p>
+  </div>
+</section>
+
+<section class="section" id="moving">
+  <div class="sec-head reveal">
+    <p class="kicker">05 &middot; Moving objects</p>
+    <h2>When the world moves during a model call, stopping is failing.</h2>
+    <p class="lede">20 conveyor and carousel tasks, with targets at 1.5 to 3.8&nbsp;cm/s at nominal speed. Every agentic baseline solves none of the moving episodes, and neither does DynamicVLA.</p>
+  </div>
+  <div class="moving-grid">
+    <div class="flip reveal">
+      <div class="flip-row">
+        <figure><img src="assets/img/dyn_conveyor_0.jpg" alt=""><figcaption>conveyor, on the belt</figcaption></figure>
+        <figure><img src="assets/img/dyn_conveyor_2.jpg" alt=""><figcaption>grasped while moving</figcaption></figure>
+      </div>
+      <div class="flip-row">
+        <figure><img src="assets/img/dyn_carousel_0.jpg" alt=""><figcaption>carousel, on the platform</figcaption></figure>
+        <figure><img src="assets/img/dyn_carousel_2.jpg" alt=""><figcaption>grasped while moving</figcaption></figure>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>Success in 90 s</h3>
+      <div class="seg" id="movSeg"><button class="on" data-m="speed">by speed</button><button data-m="abl">ablations</button></div>
+      <div class="hbars tall" id="movBars"></div>
+      <p class="muted" id="movNote">Mean of four runs, 40 episodes per speed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="robust">
+  <div class="sec-head reveal">
+    <p class="kicker">06 &middot; Robustness</p>
+    <h2>Perturbed language, objects, layouts, and goals.</h2>
+    <p class="lede">Success at 200&nbsp;s on LIBERO-PRO by suite family and perturbation. Hover a cell.</p>
+  </div>
+  <div class="heat reveal" id="heat"></div>
+</section>
+
+<section class="section" id="cite">
+  <div class="sec-head reveal">
+    <p class="kicker">Citation</p>
+    <h2>BibTeX</h2>
+  </div>
+  <div class="bib reveal">
+    <button class="copy" id="copyBib">Copy</button>
+<pre id="bibText">@article{li2026robolive,
+  title   = {RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding},
+  author  = {Li, Bingxuan and Wu, Yizhuo and Song, Siqi and Yang, Rui and Zhang, Tong and Zhang, Huan},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>RoboLive &middot; University of Illinois Urbana-Champaign</p>
+  <p class="muted mono">this page has run <span id="footTick">0</span> control ticks since you opened it</p>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt=""></div>
+<script src="main.js"></script>
+</body>
+</html>
