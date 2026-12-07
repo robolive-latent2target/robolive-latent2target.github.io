@@ -531,10 +531,6 @@ const theaterPick = (function theater() {
   return pick
 })()
 
-/* deployed strip: the same real clips, no overlays */
-TASKS.forEach((t, i) => $('#deployed').appendChild(vcard({ src: `assets/video/real_${t.k}.mp4`, poster: `assets/img/real_${t.k}.jpg`,
-  tags: [['real time', 'v']], text: t.title, onOpen: () => { theaterPick(i); $('#real').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) } })))
-
 /* ------------------------------------------------------------------ real robot comparison */
 function realTab(m) {
   const k = m === 'wall' ? 2 : 1, max = 350

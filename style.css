@@ -350,7 +350,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .rt-bar em { font-style: normal; font-family: var(--mono); font-size: 12px; white-space: nowrap; color: var(--ink2) }
 .rt-bar em b { color: var(--ink); font-weight: 600 }
 
-/* ------------------------------------------------------------------ video cards: gallery, moving, deployed */
+/* ------------------------------------------------------------------ video cards: gallery, moving, RoboLab */
 .gal-empty { color: var(--muted); font-size: 15px; padding: 30px 0; text-align: center }
 .filters { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 20px }
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
@@ -380,12 +380,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .vcard .vb .ok::before { content: ""; width: 14px; height: 14px; border-radius: 50%; flex: none;
   background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center / 10px no-repeat }
 .mov-card { margin-top: 22px }
-.deployed { margin-top: 40px }
-.deployed-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px }
-.deployed-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px }
-.deployed-strip .vcard .vm { aspect-ratio: 16 / 9 }
-.deployed-strip .vcard .vb { padding: 8px 11px 10px }
-.deployed-strip .vcard .vb p { font-size: 13px }
 
 /* ------------------------------------------------------------------ probe reads */
 .reads { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px 18px; box-shadow: var(--shadow); margin-bottom: 40px }
@@ -483,7 +477,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .duo, .probe-grid, .theater, .race-body { grid-template-columns: 1fr }
   .thumbs { grid-template-columns: repeat(3, 1fr) }
   .mov-videos { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .deployed-strip { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .hrow { grid-template-columns: 110px 1fr 64px }
   .hbars.tall .hrow { grid-template-columns: 130px 1fr 60px }
   .loop { grid-template-columns: 1fr }
@@ -511,7 +504,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .why-top { flex-wrap: wrap; gap: 12px }
   .why-top input { order: 3; flex-basis: 100% }
   .gallery, .mov-videos { grid-template-columns: 1fr }
-  .deployed-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .rig-strip { gap: 5px }
   .rig-strip button span { display: none }
   .rig-lanes { grid-template-columns: 92px 1fr }
