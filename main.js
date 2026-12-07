@@ -131,7 +131,8 @@ $$('.count').forEach(c => {
 
 /* ------------------------------------------------------------------ scroll spy */
 const spy = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) $$('.nav-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id))
+  if (e.isIntersecting) $$('.nav-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id ||
+    (a.dataset.group || '').split(' ').includes(e.target.id)))
 }), { rootMargin: '-45% 0px -50% 0px' })
 $$('section[id]').forEach(s => spy.observe(s))
 

@@ -19,13 +19,19 @@
 <nav class="nav" id="nav">
   <a class="brand" href="#top"><span class="pulse-dot"></span>RoboLive</a>
   <div class="nav-links">
-    <a href="#race">Results</a>
+    <div class="nav-group">
+      <a href="#race" data-group="race robust moving robolab">Results</a>
+      <div class="nav-menu">
+        <a href="#race">LIBERO-PRO</a>
+        <a href="#robust">Robustness</a>
+        <a href="#moving">Moving objects</a>
+        <a href="#robolab">RoboLab</a>
+      </div>
+    </div>
     <a href="#rollouts">Rollouts</a>
     <a href="#probe">Latent2Target</a>
     <a href="#how">RoboLive</a>
     <a href="#real">Real robot</a>
-    <a href="#moving">Moving objects</a>
-    <a href="#robolab">RoboLab</a>
     <a href="#cite">Cite</a>
   </div>
 </nav>
@@ -127,9 +133,46 @@
   </div>
 </section>
 
-<section class="section tint" id="rollouts">
+<section class="section tint" id="robust">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">02</span>LIBERO-PRO rollouts</p>
+    <p class="kicker"><span class="kn">02</span>Robustness</p>
+    <h2>Perturbed language, objects, layouts, and goals.</h2>
+    <p class="lede">Success at 100&nbsp;s on LIBERO-PRO by suite family and perturbation. Hover a cell.</p>
+  </div>
+  <div class="heat reveal" id="heat"></div>
+</section>
+
+<section class="section" id="moving">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="kn">03</span>Moving objects</p>
+    <h2>When the world moves during a model call, stopping is failing.</h2>
+    <p class="lede">20 conveyor and carousel tasks, with targets at 1.5 to 3.8&nbsp;cm/s at nominal speed. Every agentic baseline solves none of the moving episodes, and neither does DynamicVLA.</p>
+  </div>
+  <div class="mov-videos" id="movVideos"></div>
+  <p class="note reveal">Videos play at 1&times; speed, in real time. All four objects move at the nominal &times;1 speed. Left: scene camera. Right: wrist camera.</p>
+  <div class="card mov-card reveal">
+    <div class="ground-head">
+      <h3>Success in 90 s</h3>
+      <div class="seg" id="movSeg"><button class="on" data-m="speed">by speed</button><button data-m="abl">ablations</button></div>
+    </div>
+    <div class="hbars tall" id="movBars"></div>
+    <p class="muted" id="movNote">Mean of four runs, 40 episodes per speed.</p>
+  </div>
+</section>
+
+<section class="section tint" id="robolab">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="kn">04</span>RoboLab</p>
+    <h2>Generalizability Experiment</h2>
+    <p class="lede">RoboLab tasks run in Isaac Sim, a different simulator from LIBERO, with the same RoboLive. Click a clip to open it.</p>
+  </div>
+  <div class="mov-videos rl-videos" id="rlVideos"></div>
+  <p class="note reveal">Unedited rollouts of the current RoboLive. Clips play at simulated time, since Isaac Sim runs slower than real time. Left: scene camera. Right: wrist camera.</p>
+</section>
+
+<section class="section" id="rollouts">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="kn">05</span>LIBERO-PRO rollouts</p>
     <h2>Watch it run, with the simulator never paused.</h2>
     <p class="lede">Each clip shows the scene camera and the wrist camera side by side, recorded in real time. Filter by suite family and perturbation, hover to play, or click to open a clip.</p>
   </div>
@@ -142,9 +185,9 @@
   <p class="note reveal">Unedited rollouts of the current RoboLive. Left: scene camera. Right: wrist camera.</p>
 </section>
 
-<section class="section" id="probe">
+<section class="section tint" id="probe">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">03</span>Latent2Target</p>
+    <p class="kicker"><span class="kn">06</span>Latent2Target</p>
     <h2>The VLM already knows where. We just read it.</h2>
     <p class="lede">After a single prefill, the frozen VLM's attention concentrates on the object a query refers to. The query follows the action, so the same object is a target during a grasp and the receptacle becomes the target during a place.</p>
   </div>
@@ -202,9 +245,9 @@
   </div>
 </section>
 
-<section class="section tint" id="how">
+<section class="section" id="how">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">04</span>RoboLive</p>
+    <p class="kicker"><span class="kn">07</span>RoboLive</p>
     <h2>Three loops, three clocks, and none waits for another.</h2>
     <p class="lede">The frozen VLM decides <em>what</em> to do only at events. Latent2Target reads <em>where</em> from the same VLM's attention four to five times per second. The 20&nbsp;Hz controller decides <em>how</em> and never stops.</p>
   </div>
@@ -228,9 +271,9 @@
   <figure class="fig zoomable reveal" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/fig/method.png" alt="Overview of RoboLive"><figcaption>Overview of RoboLive. Click to enlarge.</figcaption></figure>
 </section>
 
-<section class="section" id="real">
+<section class="section tint" id="real">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">05</span>Real robot, zero-shot</p>
+    <p class="kicker"><span class="kn">08</span>Real robot, zero-shot</p>
     <h2>Trained only in simulation. Deployed on an xArm6 as is.</h2>
     <p class="lede">No real-robot data, no fine-tuning. People move the target mid-task and the robot follows. Pick a run.</p>
   </div>
@@ -261,43 +304,6 @@
     <div class="realtab" id="realTab"></div>
     <p class="muted">Five trials per task, mean over successful trials. RoboLive succeeds in 24 of 25 trials and is 2.7 to 8.0 times faster than the fastest baseline. CaP-X completes no task within 1300 s.</p>
   </div>
-</section>
-
-<section class="section tint" id="moving">
-  <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">06</span>Moving objects</p>
-    <h2>When the world moves during a model call, stopping is failing.</h2>
-    <p class="lede">20 conveyor and carousel tasks, with targets at 1.5 to 3.8&nbsp;cm/s at nominal speed. Every agentic baseline solves none of the moving episodes, and neither does DynamicVLA.</p>
-  </div>
-  <div class="mov-videos" id="movVideos"></div>
-  <p class="note reveal">Videos play at 1&times; speed, in real time. All four objects move at the nominal &times;1 speed. Left: scene camera. Right: wrist camera.</p>
-  <div class="card mov-card reveal">
-    <div class="ground-head">
-      <h3>Success in 90 s</h3>
-      <div class="seg" id="movSeg"><button class="on" data-m="speed">by speed</button><button data-m="abl">ablations</button></div>
-    </div>
-    <div class="hbars tall" id="movBars"></div>
-    <p class="muted" id="movNote">Mean of four runs, 40 episodes per speed.</p>
-  </div>
-</section>
-
-<section class="section" id="robolab">
-  <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">07</span>RoboLab</p>
-    <h2>Same system, new simulator, new tasks.</h2>
-    <p class="lede">RoboLab tasks run in Isaac Sim, a different simulator from LIBERO, with the same RoboLive. Click a clip to open it.</p>
-  </div>
-  <div class="mov-videos rl-videos" id="rlVideos"></div>
-  <p class="note reveal">Unedited rollouts of the current RoboLive. Clips play at simulated time, since Isaac Sim runs slower than real time. Left: scene camera. Right: wrist camera.</p>
-</section>
-
-<section class="section tint" id="robust">
-  <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">08</span>Robustness</p>
-    <h2>Perturbed language, objects, layouts, and goals.</h2>
-    <p class="lede">Success at 100&nbsp;s on LIBERO-PRO by suite family and perturbation. Hover a cell.</p>
-  </div>
-  <div class="heat reveal" id="heat"></div>
 </section>
 
 <section class="section" id="cite">
