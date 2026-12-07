@@ -539,7 +539,7 @@ function render(t) {
   if (vis.real) realScene(t)
   if (vis.end) {
     const a = SC.end[0]
-    document.querySelectorAll('#s6g .r6').forEach((r, i) => r.querySelectorAll('.kt').forEach((el, j) => kt(el, t, a + .5 + i * BEAT + j * .12, .05, .45)))
+    document.querySelectorAll('#s6g .r6').forEach((r, i) => r.querySelectorAll('.kt').forEach((el, j) => kt(el, t, a + .1 + i * BEAT + j * .12, .05, .45)))
     const e = $('#s6end'), tE = 57; e.style.opacity = ease((t - tE) / .45); e.style.transform = `scale(${1.04 - .04 * ease((t - tE) / .8)})`
     letters($('#s6t'), t, tE + .05); kt('#s6a', t, tE + .5, .03); kt('#s6b', t, tE + .8, .03); kt('#s6c', t, tE + 1.0, .03)
     $('#s6g').style.transform = `scale(${1 + .01 * (t - a)})`
