@@ -3,54 +3,59 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0 }
-html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff }
 body { font-family: "Plus Jakarta Sans", sans-serif; color: #0e1726; -webkit-font-smoothing: antialiased }
 .abs { position: absolute }
-.scene { position: absolute; inset: 0; opacity: 0 }
-.white { background: #fff }
+.scene { position: absolute; inset: 0; opacity: 0; background: #fff }
 .disp { font-family: Sora, sans-serif; font-weight: 800; letter-spacing: -3px }
 .mono { font-family: "IBM Plex Mono", monospace }
 canvas { position: absolute; inset: 0 }
-.pill { display: inline-flex; align-items: center; gap: 14px; background: #fff; border-radius: 99px; padding: 12px 28px 12px 14px;
-        font-weight: 800; font-size: 34px; box-shadow: 0 10px 40px rgba(0,0,0,.25) }
-.num { width: 46px; height: 46px; border-radius: 50%; background: #1f3550; color: #fff; display: grid; place-items: center; font-size: 26px }
-.cap { background: rgba(14,23,38,.82); color: #fff; font-weight: 700; font-size: 38px; padding: 16px 30px; border-radius: 16px;
-       backdrop-filter: blur(6px) }
-.badge { background: #fff; color: #0e1726; border-radius: 99px; font-weight: 700; font-size: 26px; padding: 8px 20px;
-         font-family: "IBM Plex Mono", monospace; box-shadow: 0 6px 24px rgba(0,0,0,.2) }
 .grad { background: linear-gradient(100deg, #2f5d8f 10%, #ff4d2e 90%); -webkit-background-clip: text; background-clip: text; color: transparent }
+/* kinetic type: each word sits in a mask and rises into place */
+.kt .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .02em .1em; margin-bottom: -.1em }
+.kt .w > span { display: inline-block; transform: translateY(115%) }
+.pill { display: inline-flex; align-items: center; gap: 14px; background: #fff; border-radius: 99px; padding: 10px 26px 10px 12px;
+        font-weight: 800; font-size: 32px; box-shadow: 0 10px 40px rgba(0,0,0,.22); white-space: nowrap }
+.num { width: 44px; height: 44px; border-radius: 50%; background: #1f3550; color: #fff; display: grid; place-items: center; font-size: 25px }
+.cap { display: inline-block; background: rgba(14,23,38,.84); color: #fff; font-weight: 700; font-size: 38px; padding: 14px 30px; border-radius: 16px; white-space: nowrap }
+.badge { display: inline-block; background: #fff; color: #0e1726; border-radius: 99px; font-weight: 600; font-size: 25px; padding: 8px 20px;
+         font-family: "IBM Plex Mono", monospace; box-shadow: 0 6px 24px rgba(0,0,0,.2); white-space: nowrap }
+.badge.live { background: #ff4d2e; color: #fff }
 .card { background: #fff; border-radius: 26px; box-shadow: 0 30px 90px rgba(14,23,38,.16); border: 1px solid #e6e9ef; overflow: hidden }
 .bigstat { font-family: Sora; font-weight: 800; font-size: 150px; letter-spacing: -6px; line-height: 1; color: #1f3550 }
 .lbl { font-size: 34px; color: #4a5568; font-weight: 600 }
-.bar { height: 48px; border-radius: 12px; background: #eef1f5; position: relative; overflow: hidden }
+.bar { height: 44px; border-radius: 12px; background: #eef1f5; position: relative; overflow: hidden }
 .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: #b9c3d1 }
 .bar i.ours { background: linear-gradient(90deg, #2f5d8f, #ff4d2e) }
-.rowlab { font-size: 30px; font-weight: 700; text-align: right; color: #4a5568 }
-.rowval { font-family: "IBM Plex Mono"; font-weight: 600; font-size: 32px }
+.rowlab { font-size: 28px; font-weight: 700; text-align: right; color: #4a5568 }
+.rowval { font-family: "IBM Plex Mono"; font-weight: 600; font-size: 30px }
+.slotlab { font-size: 21px; font-weight: 600; color: #4a5568; line-height: 1.25 }
+.chip { font-family: "IBM Plex Mono"; font-size: 20px; font-weight: 600; color: #fff; background: rgba(14,23,38,.78); border-radius: 8px; padding: 4px 10px }
+.ok { background: #2f8a62 }
 </style></head>
 <body>
 
 <!-- S1 title -->
-<div class="scene white" id="s1">
+<div class="scene" id="s1">
   <canvas id="lanes1" width="1920" height="1080"></canvas>
-  <div class="abs" style="left:0;right:0;top:250px;text-align:center">
-    <div class="mono" id="s1k" style="font-size:28px;letter-spacing:.12em;color:#2f5d8f">REAL-TIME ROBOT MANIPULATION WITH A FROZEN VLM</div>
-    <div class="disp" id="s1t" style="font-size:250px;line-height:1;margin-top:20px">Robo<span class="grad">Live</span></div>
-    <div id="s1s" style="font-size:56px;font-weight:800;margin-top:36px;letter-spacing:-1px">The robot keeps moving while the model thinks.</div>
+  <div class="abs" id="s1wrap" style="left:0;right:0;top:250px;text-align:center">
+    <div class="mono kt" id="s1k" style="font-size:28px;letter-spacing:.12em;color:#2f5d8f">REAL-TIME ROBOT MANIPULATION WITH A FROZEN VLM</div>
+    <div class="disp" id="s1t" style="font-size:250px;line-height:1.02;margin-top:14px"></div>
+    <div class="kt" id="s1s" style="font-size:56px;font-weight:800;margin-top:30px;letter-spacing:-1px">The robot keeps moving while the model thinks.</div>
   </div>
 </div>
 
 <!-- S2 problem -->
-<div class="scene white" id="s2">
-  <div class="abs disp" id="s2h" style="left:160px;top:130px;font-size:92px;letter-spacing:-2.5px;line-height:1.05">Agentic VLM robots<br><span class="grad">stop and think.</span></div>
+<div class="scene" id="s2">
+  <div class="abs disp kt" id="s2h" style="left:160px;top:130px;font-size:92px;letter-spacing:-2.5px;line-height:1.05">Agentic VLM robots<br><span class="grad">stop and think.</span></div>
   <canvas id="stopgo" width="1920" height="1080"></canvas>
-  <div class="abs" id="s2a" style="left:160px;top:770px"><div class="bigstat">47&ndash;345 s</div><div class="lbl">arm idle per success, recent agents</div></div>
-  <div class="abs" id="s2b" style="left:1060px;top:770px"><div class="bigstat">0%</div><div class="lbl">LIBERO-PRO solved within 50 s</div></div>
+  <div class="abs" id="s2a" style="left:160px;top:770px"><div class="bigstat kt">47&ndash;345 s</div><div class="lbl kt">arm idle per success, recent agents</div></div>
+  <div class="abs" id="s2b" style="left:1060px;top:770px"><div class="bigstat kt">0%</div><div class="lbl kt">LIBERO-PRO solved within 50 s</div></div>
 </div>
 
 <!-- S3 method -->
-<div class="scene white" id="s3">
-  <div class="abs disp" id="s3h" style="left:160px;top:110px;font-size:86px;letter-spacing:-2.5px;line-height:1.05">One frozen VLM.<br><span class="grad">Three clocks.</span></div>
+<div class="scene" id="s3">
+  <div class="abs disp kt" id="s3h" style="left:160px;top:110px;font-size:86px;letter-spacing:-2.5px;line-height:1.05">One frozen VLM.<br><span class="grad">Three clocks.</span></div>
   <canvas id="lanes3" width="1920" height="1080"></canvas>
   <div class="abs card" id="s3c" style="left:1090px;top:110px;width:680px;height:560px">
     <img id="s3i0" src="../assets/img/att_grasp.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
@@ -58,76 +63,133 @@ canvas { position: absolute; inset: 0 }
     <div class="abs badge" id="s3q" style="left:22px;top:22px">grasp: &hellip;to the bowl</div>
   </div>
   <div class="abs" id="s3t" style="left:1090px;top:700px;width:700px">
-    <div style="font-family:Sora;font-weight:800;font-size:46px;letter-spacing:-1px">Latent2Target</div>
-    <div class="lbl" style="font-size:30px;margin-top:6px">Targets read from attention after one prefill. No decoding, no detector.</div>
-    <div class="mono" style="font-size:30px;margin-top:16px;color:#2f5d8f;font-weight:600">21 mm median error &middot; 17&times; faster than a decoded box</div>
+    <div class="kt" style="font-family:Sora;font-weight:800;font-size:46px;letter-spacing:-1px">Latent2Target</div>
+    <div class="lbl kt" style="font-size:30px;margin-top:6px">Targets read from attention after one prefill. No decoding, no detector.</div>
+    <div class="mono kt" style="font-size:30px;margin-top:16px;color:#2f5d8f;font-weight:600">21 mm median error, 17&times; faster than a decoded box</div>
   </div>
 </div>
 
-<!-- S4 simulation results -->
-<div class="scene white" id="s4">
-  <div class="abs disp" id="s4h" style="left:160px;top:110px;font-size:80px;letter-spacing:-2.5px;line-height:1.05">LIBERO-PRO,<br><span class="grad">simulator never paused.</span></div>
-  <div class="abs mono" id="s4clock" style="right:160px;top:140px;font-size:96px;font-weight:600;color:#1f3550">10 s</div>
-  <div class="abs mono" style="right:160px;top:250px;font-size:26px;color:#7a8494" id="s4cl2">wall-clock budget</div>
-  <div class="abs" id="s4bars" style="left:160px;right:160px;top:400px"></div>
+<!-- S4 simulation: LIBERO-PRO race with rollouts, then moving objects -->
+<div class="scene" id="s4">
+  <canvas id="simc" width="1920" height="1080"></canvas>
+  <div class="abs disp kt" id="s4h1" style="left:160px;top:96px;font-size:76px;letter-spacing:-2.5px;line-height:1.05">LIBERO-PRO,<br><span class="grad">simulator never paused.</span></div>
+  <div class="abs disp kt" id="s4h2" style="left:160px;top:96px;font-size:76px;letter-spacing:-2.5px;line-height:1.05">Moving objects:<br><span class="grad">stopping is failing.</span></div>
+  <div class="abs" id="s4race" style="inset:0">
+    <div class="abs mono" id="s4clock" style="right:160px;top:104px;font-size:96px;font-weight:600;color:#1f3550;text-align:right;transform-origin:100% 50%">10 s</div>
+    <div class="abs mono" style="right:160px;top:238px;font-size:24px;color:#7a8494">wall-clock budget</div>
+    <div class="abs" id="s4bars" style="left:160px;right:160px;top:720px"></div>
+    <div class="abs mono" style="left:160px;top:276px;font-size:21px;color:#7a8494">example rollouts at 2&times; speed, scene camera</div>
+  </div>
   <div class="abs" id="s4m" style="inset:0">
-    <div class="abs" id="s4grid" style="left:160px;top:330px;width:900px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
-      <img src="../assets/img/dyn_conveyor_0.jpg" style="width:100%;height:250px;object-fit:cover;object-position:50% 66%;border-radius:18px">
-      <img src="../assets/img/dyn_conveyor_2.jpg" style="width:100%;height:250px;object-fit:cover;object-position:50% 66%;border-radius:18px">
-      <img src="../assets/img/dyn_carousel_0.jpg" style="width:100%;height:250px;object-fit:cover;object-position:50% 66%;border-radius:18px">
-      <img src="../assets/img/dyn_carousel_2.jpg" style="width:100%;height:250px;object-fit:cover;object-position:50% 66%;border-radius:18px">
-    </div>
-    <div class="abs" style="left:1140px;top:360px;width:640px">
-      <div class="lbl">moving objects, 90 s</div>
-      <div class="bigstat" id="s4mv" style="margin-top:10px">32.3%</div>
-      <div class="lbl" style="margin-top:6px">RoboLive, 120 moving episodes</div>
-      <div class="bigstat" style="margin-top:40px;color:#b9c3d1">0%</div>
-      <div class="lbl" style="margin-top:6px">every agentic baseline and DynamicVLA</div>
+    <div class="abs mono" style="left:160px;top:284px;font-size:21px;color:#7a8494">example rollouts at 2&times; speed, scene camera with wrist inset</div>
+    <div class="abs" style="left:1140px;top:330px;width:640px">
+      <div class="lbl kt">moving objects, 90 s</div>
+      <div class="bigstat kt" style="margin-top:10px">32.3%</div>
+      <div class="lbl kt" style="margin-top:6px">RoboLive, 120 moving episodes</div>
+      <div class="bigstat kt" style="margin-top:40px;color:#b9c3d1">0%</div>
+      <div class="lbl kt" style="margin-top:6px">every agentic baseline and DynamicVLA</div>
     </div>
   </div>
+  <div id="slotdom"></div>
 </div>
 
-<!-- S5 real robot overlays (transparent) -->
+<!-- S5 real robot -->
 <div class="scene" id="s5">
-  <div class="abs" style="left:56px;top:52px" id="s5p"><span class="pill"><span class="num" id="s5n">1</span><span id="s5title"></span></span></div>
-  <div class="abs" style="right:56px;top:58px;display:flex;gap:12px">
-    <span class="badge" id="s5speed">2.5&times; speed</span><span class="badge" style="background:#ff4d2e;color:#fff">zero-shot &middot; no real-robot data</span>
+  <canvas id="rc" width="1920" height="1080"></canvas>
+  <div id="pdom"></div>
+  <div class="abs" id="s5cw" style="left:56px;bottom:56px"><span class="cap kt" id="s5cap"></span></div>
+  <div class="abs" id="s5zero" style="right:56px;bottom:62px"><span class="badge live">zero-shot, no real-robot data</span></div>
+  <div class="abs" id="s5center" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <div class="disp kt" id="s5big" style="font-size:96px;letter-spacing:-2.5px;background:#fff;padding:18px 44px 26px;border-radius:30px;box-shadow:0 20px 80px rgba(14,23,38,.25)"></div>
+    <div class="mono" id="s5sub" style="font-size:24px;margin-top:18px;background:#fff;padding:8px 20px;border-radius:99px;color:#4a5568;box-shadow:0 8px 30px rgba(14,23,38,.18)"></div>
   </div>
-  <div class="abs" style="left:56px;bottom:60px" id="s5c"><span class="cap" id="s5cap"></span></div>
-  <div class="abs mono" style="right:60px;bottom:66px;color:#fff;font-size:30px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.6)" id="s5t">xArm6</div>
+  <div class="abs" id="flash" style="inset:0;background:#fff;opacity:0"></div>
 </div>
 
 <!-- S6 results + end -->
-<div class="scene white" id="s6">
+<div class="scene" id="s6">
   <div class="abs" style="left:160px;right:160px;top:170px;display:grid;grid-template-columns:1fr 1fr;gap:70px 90px" id="s6g">
-    <div class="r6"><div class="bigstat"><span data-to="30" data-pre="6&ndash;">30</span>&times;</div><div class="lbl">faster to succeed than agentic baselines</div></div>
-    <div class="r6"><div class="bigstat"><span data-to="84.1" data-dec="1">84.1</span>%</div><div class="lbl">LIBERO-PRO success, highest at every budget</div></div>
-    <div class="r6"><div class="bigstat"><span data-to="32.3" data-dec="1">32.3</span>%</div><div class="lbl">moving objects solved, baselines 0%</div></div>
-    <div class="r6"><div class="bigstat">0</div><div class="lbl">real-robot data, zero-shot on an xArm6</div></div>
+    <div class="r6"><div class="bigstat kt">6&ndash;30&times;</div><div class="lbl kt">faster to succeed than agentic baselines</div></div>
+    <div class="r6"><div class="bigstat kt">84.1%</div><div class="lbl kt">LIBERO-PRO success, highest at every budget</div></div>
+    <div class="r6"><div class="bigstat kt">32.3%</div><div class="lbl kt">moving objects solved, baselines 0%</div></div>
+    <div class="r6"><div class="bigstat kt">0</div><div class="lbl kt">real-robot data, zero-shot on an xArm6</div></div>
   </div>
-  <div class="abs white" id="s6end" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
-    <div class="disp" style="font-size:210px;line-height:1">Robo<span class="grad">Live</span></div>
-    <div style="font-size:42px;font-weight:700;margin-top:30px;color:#4a5568">Real-Time Robot Manipulation with VLMs through Latent Grounding</div>
-    <div style="font-size:32px;font-weight:600;margin-top:40px;color:#0e1726">Bingxuan Li &middot; Yizhuo Wu &middot; Siqi Song &middot; Rui Yang &middot; Tong Zhang &middot; Huan Zhang</div>
-    <div style="font-size:30px;margin-top:12px;color:#7a8494">University of Illinois Urbana-Champaign</div>
+  <div class="abs" id="s6end" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;background:#fff">
+    <div class="disp" id="s6t" style="font-size:210px;line-height:1.02"></div>
+    <div class="kt" id="s6a" style="font-size:42px;font-weight:700;margin-top:30px;color:#4a5568">Real-Time Robot Manipulation with VLMs through Latent Grounding</div>
+    <div class="kt" id="s6b" style="font-size:32px;font-weight:600;margin-top:40px;color:#0e1726">Bingxuan Li, Yizhuo Wu, Siqi Song, Rui Yang, Tong Zhang, Huan Zhang</div>
+    <div class="kt" id="s6c" style="font-size:30px;margin-top:12px;color:#7a8494">University of Illinois Urbana-Champaign</div>
   </div>
 </div>
 
-<!-- wipe -->
-<div class="abs" id="wipe" style="top:0;bottom:0;width:2400px;left:-2600px;background:#fff;
-     box-shadow: 0 0 0 0 #fff; border-right: 10px solid #ff4d2e"></div>
+<!-- transition streak -->
+<div class="abs" id="streak" style="top:-200px;bottom:-200px;width:260px;left:-600px;transform:skewX(-14deg);
+     background:linear-gradient(90deg, rgba(255,255,255,0), #fff 30%, #fff 62%, rgba(47,93,143,.9) 80%, #ff4d2e 92%, rgba(255,77,46,0))"></div>
 
 <script>
 const $ = s => document.querySelector(s)
 const SCH = %SCHEDULE%
+const FPS = SCH.fps, BEAT = SCH.beat
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
 const ease = x => { x = clamp(x); return 1 - (1 - x) ** 3 }
+const easeBack = x => { x = clamp(x); const c = 1.5; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2 }
 const inout = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2 }
-const rise = (el, t, t0, d = .7, dy = 50) => { const e = ease((t - t0) / d); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * dy}px)` }
-const show = (id, t, a, b, f = .35) => { const el = $(id); el.style.opacity = clamp(Math.min((t - a) / f, (b - t) / f)); return el.style.opacity > 0 }
-const C = { blue: '#2f5d8f', orange: '#e0662f', green: '#2f8a62', live: '#ff4d2e' }
+const lerp = (a, b, f) => a + (b - a) * f
+const C = { blue: '#2f5d8f', orange: '#e0662f', green: '#2f8a62', live: '#ff4d2e', ink: '#0e1726' }
+const fmtSpeed = s => (Number.isInteger(s) ? s : +s.toFixed(2)) + '×'
 
-/* three-clock lanes, drawn at true rates around a "now" line */
+/* ---------- kinetic type: split .kt elements into masked words ---------- */
+function split(el) {
+  const out = []
+  const walk = (node, grad) => {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment()
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return
+          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return }
+          const o = document.createElement('span'); o.className = 'w'
+          const i = document.createElement('span'); i.textContent = w; if (grad) i.className = 'grad'
+          o.appendChild(i); frag.appendChild(o); out.push(i)
+        })
+        n.replaceWith(frag)
+      } else if (n.nodeName === 'BR') continue
+      else { const g = grad || n.classList.contains('grad'); if (g) n.classList.remove('grad'); walk(n, g) }
+    }
+  }
+  walk(el, el.classList.contains('grad')); el._w = out
+}
+function kt(el, t, t0, st = .055, d = .5) {
+  if (typeof el === 'string') el = $(el)
+  if (!el._w) split(el)
+  el._w.forEach((w, i) => { const e = ease((t - t0 - i * st) / d); w.style.transform = `translateY(${(1 - e) * 115}%)` })
+}
+function setKT(el, text) { if (el._txt === text) return; el._txt = text; el.textContent = text; el._w = null; split(el) }
+document.querySelectorAll('.kt').forEach(split)
+
+/* big wordmark, letter by letter */
+function wordmark(el) {
+  el.innerHTML = [...'RoboLive'].map((c, i) => `<span style="display:inline-block" class="${i >= 4 ? 'grad' : ''}">${c}</span>`).join('')
+  el._l = [...el.children]
+}
+wordmark($('#s1t')); wordmark($('#s6t'))
+function letters(el, t, t0) {
+  el._l.forEach((l, i) => { const e = easeBack((t - t0 - i * .045) / .55); l.style.transform = `translateY(${(1 - e) * 120}px) scale(${.9 + .1 * clamp(e)})`; l.style.opacity = clamp((t - t0 - i * .045) / .2) })
+}
+
+/* ---------- scene transitions: outgoing slides left and blurs, incoming settles from the right ---------- */
+function scenePose(id, t, a, b, first, last) {
+  const el = $(id)
+  if (t < a - .15 || t >= b + .05) { el.style.opacity = 0; return false }
+  const e = first ? 1 : ease((t - a + .05) / .45), x = last ? 0 : clamp((t - (b - .3)) / .3)
+  el.style.opacity = Math.min(e, 1 - x * x)
+  const dx = (1 - e) * 90 - inout(x) * 110, sc = 1 + (1 - e) * .02 - x * .02
+  el.style.transform = `translateX(${dx}px) scale(${sc})`
+  el.style.filter = (e < 1 || x > 0) ? `blur(${(1 - e) * 10 + x * 12}px)` : 'none'
+  return true
+}
+
+/* ---------- three-clock lanes ---------- */
 const rnd = k => ((k * 9301 + 49297) % 233280) / 233280
 const events = [], reads = []
 for (let t = -10, k = 0; t < 80; k++) { t += 2.0 + rnd(k) * 1.8; events.push(t) }
@@ -137,7 +199,7 @@ function lanes(cv, t, { x0, ys, speed = 150, alpha = 1, labels = false, x1 = 192
   const L = [{ c: C.orange, k: 'e' }, { c: C.green, k: 'r' }, { c: C.blue, k: 't' }]
   L.forEach((l, i) => {
     const y = ys[i]
-    g.globalAlpha = alpha * .12; g.fillStyle = '#0e1726'; g.fillRect(Math.max(xmin, x0 - 900), y - .5, x1 - Math.max(xmin, x0 - 900), 1)
+    g.globalAlpha = alpha * .12; g.fillStyle = C.ink; g.fillRect(Math.max(xmin, x0 - 900), y - .5, x1 - Math.max(xmin, x0 - 900), 1)
     const vis = s => { const x = x0 + (s - t) * speed; return [x, x < x1 && x > xmin] }
     const fade = x => clamp(1 - Math.abs(x - x0) / 900) * alpha
     if (l.k === 't') for (let s = Math.ceil((t - 7) * 20) / 20; s < t + 6; s += .05) {
@@ -153,29 +215,29 @@ function lanes(cv, t, { x0, ys, speed = 150, alpha = 1, labels = false, x1 = 192
   const gr = g.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, 'rgba(255,77,46,1)'); gr.addColorStop(1, 'rgba(255,77,46,0)')
   g.fillStyle = gr; g.fillRect(x0 - 2, top, 4, bot - top); g.beginPath(); g.arc(x0, top, 8, 0, 7); g.fillStyle = C.live; g.fill()
   if (labels) {
-    g.font = '700 30px "Plus Jakarta Sans"'; g.textAlign = 'right'
     const names = [['composition', 'at events'], ['Latent2Target', '4–5 Hz'], ['execution', '20 Hz']]
-    names.forEach(([a, b], i) => { g.fillStyle = [C.orange, C.green, C.blue][i]; g.fillText(a, x0 - 960 + 380, ys[i] + 10)
-      g.fillStyle = '#7a8494'; g.font = '600 22px "IBM Plex Mono"'; g.fillText(b, x0 - 960 + 380, ys[i] + 38); g.font = '700 30px "Plus Jakarta Sans"' })
+    g.textAlign = 'right'
+    names.forEach(([a, b], i) => {
+      g.font = '700 30px "Plus Jakarta Sans"'; g.fillStyle = [C.orange, C.green, C.blue][i]; g.fillText(a, x0 - 580, ys[i] + 10)
+      g.fillStyle = '#7a8494'; g.font = '600 22px "IBM Plex Mono"'; g.fillText(b, x0 - 580, ys[i] + 38) })
     g.textAlign = 'left'
   }
   g.globalAlpha = 1
 }
 
-/* stop-and-think vs continuous */
+/* ---------- stop-and-think vs continuous ---------- */
 function stopgo(cv, t, a) {
   const g = cv.getContext('2d'); g.clearRect(0, 0, 1920, 1080)
   const x0 = 160, x1 = 1760, y1 = 470, y2 = 610, T = 6, f = clamp((t - 5.6) / 4.4)
   g.globalAlpha = a
   g.font = '700 30px "Plus Jakarta Sans"'; g.fillStyle = '#4a5568'; g.fillText('stop-and-think agent', x0, y1 - 40)
-  g.fillStyle = '#0e1726'; g.fillText('RoboLive', x0, y2 - 40)
+  g.fillStyle = C.ink; g.fillText('RoboLive', x0, y2 - 40)
   const xs = s => x0 + (x1 - x0) * s / T, now = T * f
-  // agent: think (grey), then a short move (blue), repeated
   let s = 0; const pat = [[1.6, 'think'], [.35, 'move'], [1.2, 'think'], [.3, 'move'], [1.5, 'think'], [.35, 'move'], [1, 'think']]
   for (const [d, k] of pat) {
     const e = Math.min(s + d, now); if (e <= s) break
     g.fillStyle = k === 'think' ? '#d7dce4' : C.blue; g.beginPath(); g.roundRect(xs(s), y1 - 18, xs(e) - xs(s) - 3, 36, 8); g.fill()
-    if (k === 'think' && xs(e) - xs(s) > 130) { g.fillStyle = '#7a8494'; g.font = '600 22px "IBM Plex Mono"'; g.fillText('waiting for the model', xs(s) + 14, y1 + 8) }
+    if (k === 'think' && xs(e) - xs(s) > 330) { g.fillStyle = '#7a8494'; g.font = '600 22px "IBM Plex Mono"'; g.fillText('waiting for the model', xs(s) + 14, y1 + 8) }
     s += d
   }
   for (let q = 0; q < now; q += .05) { g.fillStyle = C.blue; g.fillRect(xs(q) - 1.5, y2 - 18, 3, 36) }
@@ -184,84 +246,305 @@ function stopgo(cv, t, a) {
   g.globalAlpha = 1
 }
 
-/* race bars (scene 4) */
+/* ---------- LIBERO-PRO race: one measured budget per beat ---------- */
 const BUD = [10, 20, 50, 100, 200, 300, 400, 500]
 const RM = [['RoboLive', [11.1, 69.0, 80.2, 82.3, 83.0, 83.6, 84.0, 84.1], 1], ['CaPtain', [0, 0, 0, 46.3, 75.7, 76.0, 78.3, 78.0]],
   ['MotorMind', [0, 0, 0, .7, 35.7, 49.3, null, 58.0]], ['OpenRUA', [0, 0, 0, 0, .3, 10.3, 41.3, 59.0]], ['AgenticRoboRL', [0, 0, 0, 5.3, 25.7, 40.3, 47.7, 52.3]]]
-function srAt(sr, t) {
-  const p = BUD.map((b, i) => [b, sr[i]]).filter(q => q[1] != null)
-  if (t <= p[0][0]) return p[0][1] * clamp(t / p[0][0]) ** 3
-  for (let i = 1; i < p.length; i++) if (t <= p[i][0]) { const f = (Math.log10(t) - Math.log10(p[i - 1][0])) / (Math.log10(p[i][0]) - Math.log10(p[i - 1][0])); return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * f }
-  return p[p.length - 1][1]
-}
-$('#s4bars').innerHTML = RM.map(r => `<div style="display:grid;grid-template-columns:280px 1fr 170px;gap:28px;align-items:center;margin-bottom:26px">
+$('#s4bars').innerHTML = RM.map(r => `<div style="display:grid;grid-template-columns:260px 1fr 150px;gap:28px;align-items:center;margin-bottom:14px">
   <div class="rowlab" style="${r[2] ? 'color:#0e1726;font-weight:800' : ''}">${r[0]}</div><div class="bar"><i class="${r[2] ? 'ours' : ''}"></i></div><div class="rowval">0%</div></div>`).join('')
-
-/* scene 6 counters */
-function counters(t, t0) {
-  document.querySelectorAll('#s6g .r6').forEach((r, i) => {
-    rise(r, t, t0 + i * .35)
-    const sp = r.querySelector('[data-to]'); if (!sp) return
-    const e = ease((t - t0 - i * .35) / 1.3), to = +sp.dataset.to, dec = +(sp.dataset.dec || 0)
-    sp.innerHTML = (sp.dataset.pre || '') + (to * e).toFixed(dec)
+const RACE0 = 19.5   // budget k is shown from RACE0 + k*BEAT
+function race(t) {
+  const k = Math.floor((t - RACE0) / BEAT), kk = clamp(k, 0, BUD.length - 1), f = ease((t - RACE0 - kk * BEAT) / .3)
+  $('#s4clock').textContent = BUD[Math.max(0, kk)] + ' s'
+  $('#s4clock').style.opacity = k < 0 ? 0 : 1
+  $('#s4clock').style.transform = `scale(${1 + .08 * (1 - f) * (k >= 0 && k < BUD.length)})`
+  document.querySelectorAll('#s4bars > div').forEach((row, i) => {
+    const sr = RM[i][1]
+    const last = j => { for (let q = j; q >= 0; q--) if (sr[q] != null) return sr[q]; return 0 }
+    const cur = last(kk), prev = kk > 0 ? last(kk - 1) : 0
+    const v = k < 0 ? 0 : lerp(prev, cur, f), missing = k >= 0 && sr[kk] == null
+    const bar = row.querySelector('i'); bar.style.width = v + '%'; bar.style.opacity = missing ? .35 : 1
+    row.querySelector('.rowval').textContent = k < 0 ? '' : missing ? 'n/a' : sr[kk].toFixed(1) + '%'
   })
 }
 
-/* real-robot schedule */
-const parts = []; { let s = SCH.real_start; for (const tk of SCH.real) for (const p of tk.parts) { const d = (p.to - p.from) / p.speed; parts.push({ tk, p, a: s, b: s + d }); s += d } }
+/* ---------- media: source frames as images, cached and decoded before each screenshot ---------- */
+const cache = new Map(), pending = []
+function frameImg(path) {
+  let im = cache.get(path)
+  if (!im) {
+    im = new Image(); im.src = path; cache.set(path, im); pending.push(im.decode().catch(() => {}))
+    if (cache.size > 40) cache.delete(cache.keys().next().value)
+  }
+  return im
+}
+const stem = f => f.replace(/\.[^.]+$/, '')
+const framePath = (src, idx) => `build/src/${stem(src)}/${idx}.jpg`
+const srcIdx = (p, sT) => {
+  const fps = p.fps || FPS, n = p.dur ? Math.floor(p.dur * fps) - 1 : 1e9
+  return Math.min(n, Math.max(0, Math.round(sT * fps)))
+}
 
+/* draw a source crop into rect with a view (cx, cy in source px, zoom z), return the source-to-screen mapping */
+function drawClip(g, im, rect, view, crop, radius = 0) {
+  const [x, y, w, h] = rect, [cx0, cy0, cw, ch] = crop
+  const s = Math.max(w / cw, h / ch) * view.z, sw = w / s, sh = h / s
+  const cx = clamp(view.cx, cx0 + sw / 2, cx0 + cw - sw / 2), cy = clamp(view.cy, cy0 + sh / 2, cy0 + ch - sh / 2)
+  g.save()
+  if (radius) { g.beginPath(); g.roundRect(x, y, w, h, radius); g.clip() }
+  if (im && im.complete && im.naturalWidth) g.drawImage(im, cx - sw / 2, cy - sh / 2, sw, sh, x, y, w, h)
+  else { g.fillStyle = '#dfe3ea'; g.fillRect(x, y, w, h) }
+  g.restore()
+  return (px, py) => [x + (px - (cx - sw / 2)) * s, y + (py - (cy - sh / 2)) * s, s]
+}
+
+/* ---------- callouts ---------- */
+function trackAt(name, sT) {
+  const k = SCH.tracks[name]; if (sT <= k[0][0]) return k[0].slice(1)
+  for (let i = 1; i < k.length; i++) if (sT <= k[i][0]) { const f = (sT - k[i - 1][0]) / (k[i][0] - k[i - 1][0]); return [lerp(k[i - 1][1], k[i][1], f), lerp(k[i - 1][2], k[i][2], f)] }
+  return k[k.length - 1].slice(1)
+}
+function callout(g, X, Y, r, age, left, label, arc, rect) {
+  const e = easeBack(age / .35), a = clamp(age / .12) * clamp(left / .15)
+  if (a <= 0) return
+  g.save(); g.globalAlpha = a
+  const rr = r * (1.6 - .6 * clamp(e, 0, 1.2))
+  if (arc) {
+    const a0 = age * 1.6
+    g.lineWidth = 9; g.strokeStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(X, Y, rr, a0, a0 + 4.6); g.stroke()
+    g.lineWidth = 5; g.strokeStyle = C.live; g.beginPath(); g.arc(X, Y, rr, a0, a0 + 4.6); g.stroke()
+    const ex = X + rr * Math.cos(a0 + 4.6), ey = Y + rr * Math.sin(a0 + 4.6), th = a0 + 4.6 + Math.PI / 2
+    g.fillStyle = C.live; g.beginPath(); g.moveTo(ex + 22 * Math.cos(th), ey + 22 * Math.sin(th))
+    g.lineTo(ex + 13 * Math.cos(th + 2.2), ey + 13 * Math.sin(th + 2.2)); g.lineTo(ex + 13 * Math.cos(th - 2.2), ey + 13 * Math.sin(th - 2.2)); g.fill()
+  } else {
+    g.lineWidth = 9; g.strokeStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(X, Y, rr, 0, 7); g.stroke()
+    g.lineWidth = 5; g.strokeStyle = C.live; g.beginPath(); g.arc(X, Y, rr, 0, 7); g.stroke()
+    g.setLineDash([10, 12]); g.lineDashOffset = -age * 60; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.95)'
+    g.beginPath(); g.arc(X, Y, rr + 16, 0, 7); g.stroke(); g.setLineDash([])
+  }
+  if (label) {
+    g.font = '800 28px "Plus Jakarta Sans"'; const tw = g.measureText(label).width + 36
+    let lx = X + rr * .75 + 26, ly = Y - rr * .75 - 64
+    if (lx + tw > rect[0] + rect[2] - 20) lx = X - rr * .75 - 26 - tw
+    ly = clamp(ly, rect[1] + 120, rect[1] + rect[3] - 150)
+    const right = lx > X, ax = right ? lx : lx + tw
+    g.lineWidth = 3; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(X + (right ? rr * .7 : -rr * .7), Y - rr * .7); g.lineTo(ax, ly + 23); g.stroke()
+    const sl = clamp((age - .1) / .3)
+    g.save(); g.beginPath(); g.rect(right ? lx : lx + tw * (1 - ease(sl)), ly - 4, tw * ease(sl), 56); g.clip()
+    g.fillStyle = C.live; g.beginPath(); g.roundRect(lx, ly, tw, 46, 23); g.fill()
+    g.fillStyle = '#fff'; g.fillText(label, lx + 18, ly + 33); g.restore()
+  }
+  g.restore()
+}
+
+/* ---------- real-robot shots on the beat grid ---------- */
+const shots = []
+{ let s = SCH.scenes.find(q => q[0] === 'real')[1]
+  for (const sh of SCH.real) { const d = sh.beats * BEAT; shots.push({ ...sh, a: s, b: s + d }); s += d } }
+const FULL = [0, 0, 1920, 1080]
+function layoutRects(sh) {
+  if (sh.layout === 'full') return [FULL]
+  if (sh.layout === 'split') return [[0, 0, 956, 1080], [964, 0, 956, 1080]]
+  if (sh.layout === 'grid') { const w = 888, h = 500, x0 = 60, y0 = 28; return [[x0, y0, w, h], [x0 + w + 24, y0, w, h], [x0, y0 + h + 24, w, h], [x0 + w + 24, y0 + h + 24, w, h]] }
+  if (sh.layout === 'mosaic') { const w = 584, h = 329, g = 24, x0 = 60, y0 = 190; return [[x0, y0, w, h], [x0 + w + g, y0, w, h], [x0 + 2 * (w + g), y0, w, h], [x0, y0 + h + g, w, h], [x0 + w + g, y0 + h + g, w, h]] }
+}
+function panelView(p, sh, t) {
+  const crop = p.crop || [0, 0, 1280, 720]
+  const f0 = p.focus || [crop[0] + crop[2] / 2, crop[1] + crop[3] / 2]
+  let z = 1 + .035 * clamp((t - sh.a) / (sh.b - sh.a)), cx = f0[0], cy = f0[1]
+  if (p.zoom) { const e = inout((t - sh.a - p.zoom.beat * BEAT) / (1.5 * BEAT)); z *= lerp(1, p.zoom.to, e); cx = lerp(cx, p.zoom.focus[0], e); cy = lerp(cy, p.zoom.focus[1], e) }
+  if (sh.layout !== 'grid' && sh.layout !== 'mosaic' && sh.enter !== 'expand') z *= 1 + .06 * (1 - ease((t - sh.a) / .3))   // punch-in on the cut
+  return { cx, cy, z }
+}
+const pdom = $('#pdom')
+function panelDom(i) {
+  let d = pdom.children[i]
+  if (!d) { d = document.createElement('div'); d.className = 'abs'; d.style.inset = '0'
+    d.innerHTML = `<div class="abs pp"><span class="pill"><span class="num"></span><span class="tt"></span></span></div>
+      <div class="abs pb"><span class="badge"></span></div><div class="abs pl"><span class="badge" style="background:#1f3550;color:#fff"></span></div>`
+    pdom.appendChild(d) }
+  return d
+}
+const firstOfTask = task => shots.find(q => q.layout !== 'grid' && q.panels.some(z => z.task === task))
+function realScene(t) {
+  const g = $('#rc').getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1920, 1080)
+  const sh = shots.find(q => t >= q.a && t < q.b) || shots[t < shots[0].a ? 0 : shots.length - 1]
+  const si = shots.indexOf(sh), rects = layoutRects(sh), nP = sh.panels.length, small = sh.layout === 'grid' || sh.layout === 'mosaic'
+  let k = 0
+  sh.panels.forEach((p, i) => {
+    let rect = rects[i], alpha = 1
+    if (small) { const e = easeBack((t - sh.a - i * (sh.layout === 'grid' ? BEAT : .12)) / .45); alpha = clamp(e * 3)
+      const sc = .82 + .18 * clamp(e, 0, 1.1), [x, y, w, h] = rect; rect = [x + w * (1 - sc) / 2, y + h * (1 - sc) / 2, w * sc, h * sc] }
+    if (sh.enter === 'expand' && i === 0) { const e = inout((t - sh.a) / .45); rect = layoutRects(shots[si - 1])[0].map((v, j) => lerp(v, FULL[j], e)) }
+    if (alpha <= 0) return
+    const sT = p.from + (t - sh.a) * p.speed
+    const im = frameImg(framePath(p.src, srcIdx(p, sT)))
+    g.globalAlpha = alpha
+    const view = panelView(p, sh, t), rad = (sh.layout === 'full' && rect[2] > 1900) || sh.layout === 'split' ? 0 : 22
+    if (rad) { g.save(); g.shadowColor = 'rgba(14,23,38,.25)'; g.shadowBlur = 40; g.shadowOffsetY = 14; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(...rect, rad); g.fill(); g.restore() }
+    const map = drawClip(g, im, rect, view, p.crop || [0, 0, 1280, 720], rad)
+    g.globalAlpha = 1
+    for (const r of p.rings || []) {
+      const open = r.to <= r.from   // a ring with to <= from stays up until the shot ends
+      if (sT < r.from || (!open && sT > r.to)) continue
+      const [px, py] = r.track ? trackAt(r.track, sT) : r.at, [X, Y, s] = map(px, py)
+      const age = (sT - r.from) / p.speed, left = Math.min(open ? 99 : (r.to - sT) / p.speed, sh.b - t + .1)
+      callout(g, X, Y, (r.r || 62) * s / 1.5, age, left, r.label, r.arc, rect)
+    }
+    // per-panel labels
+    const d = panelDom(k++); d.style.display = 'block'; const tk = SCH.tasks[p.task]
+    const pp = d.querySelector('.pp'), pb = d.querySelector('.pb'), pl = d.querySelector('.pl')
+    d.querySelector('.num').textContent = tk.n; d.querySelector('.tt').textContent = tk.title
+    pb.querySelector('.badge').textContent = fmtSpeed(p.speed) + (p.speed === 1 ? ' real time' : ' speed')
+    pl.style.display = p.label && !small ? 'block' : 'none'; if (p.label) pl.querySelector('.badge').textContent = p.label
+    const [x, y, w, h] = rect
+    if (small) {
+      pp.style.cssText = `left:${x + 14}px;top:${y + h - 14}px;transform-origin:0 100%;transform:translateY(-100%) scale(.6);opacity:${alpha}`
+      pb.style.display = 'none'
+    } else {
+      const ta = nP > 1 ? sh.a : firstOfTask(p.task).a, e = ease((t - ta - .1) / .4)
+      pp.style.cssText = `left:${x + 44}px;top:${y + 44}px;opacity:${e};transform:translateY(${(1 - e) * -24}px) scale(${nP > 1 ? .78 : 1});transform-origin:0 0`
+      const eb = easeBack((t - sh.a) / .3)
+      pb.style.cssText = `display:block;right:${1920 - x - w + 44}px;top:${y + (nP > 1 ? 112 : 50)}px;transform:scale(${.7 + .3 * clamp(eb, 0, 1.2)});transform-origin:100% 0`
+      pl.style.left = (x + 44) + 'px'; pl.style.top = (y + 112) + 'px'
+    }
+  })
+  for (let i = k; i < pdom.children.length; i++) pdom.children[i].style.display = 'none'
+  // caption, centre card, flash on task changes
+  const cap = $('#s5cap'); setKT(cap, small ? '' : sh.caption); kt(cap, t, sh.a + .03, .04, .35)
+  const cw = $('#s5cw'); cw.style.display = small || !sh.caption ? 'none' : 'block'
+  cw.style.left = sh.layout === 'split' ? '50%' : '56px'; cw.style.transform = sh.layout === 'split' ? 'translateX(-50%)' : 'none'
+  $('#s5zero').style.display = small || sh.layout === 'split' ? 'none' : 'block'
+  const cc = $('#s5center'), big = $('#s5big')
+  cc.style.display = small ? 'flex' : 'none'
+  if (small) {
+    setKT(big, sh.caption)
+    const t0 = sh.a + (sh.layout === 'grid' ? .25 : .45); kt(big, t, t0, .07, .45)
+    big.style.opacity = ease((t - t0) / .2); $('#s5sub').textContent = sh.sub || ''; $('#s5sub').style.opacity = ease((t - t0 - .4) / .3)
+    if (sh.layout === 'mosaic') { cc.style.cssText = 'display:flex;flex-direction:column;align-items:flex-start;justify-content:center;left:1288px;top:543px;width:584px;height:329px'; big.style.fontSize = '56px'; big.style.padding = '0'; big.style.boxShadow = 'none'; big.style.lineHeight = '1.1' }
+    else { cc.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;left:0;top:0;width:1920px;height:1080px'; big.style.fontSize = '84px'; big.style.padding = '18px 44px 26px'; big.style.boxShadow = '0 20px 80px rgba(14,23,38,.25)' }
+  }
+  const prev = shots[si - 1], taskChange = prev && prev.layout !== 'grid' && prev.panels[0].task !== sh.panels[0].task
+  $('#flash').style.opacity = taskChange ? .7 * (1 - ease((t - sh.a) / .18)) : 0
+}
+
+/* ---------- sim slots: clips when src is set, stills otherwise ---------- */
+const SLOTS = {
+  race_0: [160, 316, 380, 330], race_1: [560, 316, 380, 330], race_2: [960, 316, 380, 330], race_3: [1360, 316, 380, 330],
+  moving_0: [160, 324, 440, 440], moving_1: [630, 324, 440, 440]
+}
+const slotDom = {}
+for (const s of SCH.sim) {
+  const [x, y, w, h] = SLOTS[s.slot], d = document.createElement('div'); d.className = 'abs'
+  d.style.cssText = `left:${x}px;top:${y + h + 12}px;width:${w}px`
+  d.innerHTML = `<div class="slotlab">${s.label}</div>`
+  const chip = document.createElement('div'); chip.className = 'abs'; chip.style.cssText = `left:${x + 12}px;top:${y + 12}px`
+  chip.innerHTML = '<span class="chip"></span>'
+  $('#slotdom').append(d, chip); slotDom[s.slot] = { lab: d, chip }
+}
+const stills = {}
+const simT = (s, t) => Math.min(s.from + Math.max(0, t - s.t0) * s.speed, s.dur)
+function simSlots(t) {
+  const g = $('#simc').getContext('2d'); g.clearRect(0, 0, 1920, 1080)
+  for (const s of SCH.sim) {
+    const dom = slotDom[s.slot], on = t >= s.t0 - .3 && t < s.t1
+    dom.lab.style.opacity = dom.chip.style.opacity = 0
+    if (!on) continue
+    const i = +s.slot.split('_')[1], e = easeBack((t - s.t0 - i * .1) / .45), a = clamp(e * 3)
+    if (a <= 0) continue
+    const [x, y, w, h] = SLOTS[s.slot], sc = .85 + .15 * clamp(e, 0, 1.1), out = clamp((s.t1 - t) / .25)
+    const rect = [x + w * (1 - sc) / 2, y + h * (1 - sc) / 2, w * sc, h * sc]
+    g.globalAlpha = a * out
+    g.save(); g.shadowColor = 'rgba(14,23,38,.22)'; g.shadowBlur = 36; g.shadowOffsetY = 12; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(...rect, 18); g.fill(); g.restore()
+    const kb = { cx: 0, cy: 0, z: 1 + .04 * clamp((t - s.t0) / (s.t1 - s.t0)) }
+    if (s.src) {
+      const sT = simT(s, t), crop = s.crop || [0, 0, 1024, 512]; kb.cx = crop[0] + crop[2] / 2; kb.cy = crop[1] + crop[3] / 2
+      const im = frameImg(framePath(s.src, srcIdx(s, sT)))
+      drawClip(g, im, rect, kb, crop, 18)
+      if (s.pip) {   // wrist camera picture-in-picture
+        const pw = rect[2] * .36, pr = [rect[0] + rect[2] - pw - 14, rect[1] + rect[3] - pw - 14, pw, pw]
+        g.save(); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(pr[0] - 4, pr[1] - 4, pw + 8, pw + 8, 14); g.fill(); g.restore()
+        drawClip(g, im, pr, { cx: s.pip[0] + s.pip[2] / 2, cy: s.pip[1] + s.pip[3] / 2, z: 1 }, s.pip, 10)
+      }
+      const chip = dom.chip.querySelector('.chip'), done = s.success_s != null && sT >= s.success_s
+      chip.textContent = done ? `success at ${s.success_s.toFixed(2)} s` : `t = ${sT.toFixed(1)} s`
+      chip.className = 'chip' + (done ? ' ok' : '')
+      dom.chip.style.opacity = a * out
+    } else {
+      let im = stills[s.still]; if (!im) { im = stills[s.still] = new Image(); im.src = '../' + s.still; pending.push(im.decode().catch(() => {})) }
+      const W = im.naturalWidth || 480, H = im.naturalHeight || 403; kb.cx = W / 2; kb.cy = H * .6
+      drawClip(g, im, rect, kb, [0, 0, W, H], 18)
+    }
+    dom.lab.style.opacity = a * out
+    g.globalAlpha = 1
+  }
+}
+
+/* every source frame the video needs, for render.py to extract */
+window.neededFrames = () => {
+  const need = new Set()
+  for (let i = 0; i < SCH.duration * FPS; i++) {
+    const t = i / FPS
+    for (const sh of shots) if (t >= sh.a && t < sh.b) for (const p of sh.panels) need.add(p.src + '|' + srcIdx(p, p.from + (t - sh.a) * p.speed))
+    for (const s of SCH.sim) if (s.src && t >= s.t0 - .3 && t < s.t1) need.add(s.src + '|' + srcIdx(s, simT(s, t)))
+  }
+  return [...need].map(k => k.split('|'))
+}
+
+/* ---------- main ---------- */
+const SC = Object.fromEntries(SCH.scenes.map(([n, a, b]) => [n, [a, b]]))
+const IDS = { title: '#s1', problem: '#s2', method: '#s3', sim: '#s4', real: '#s5', end: '#s6' }
 function render(t) {
-  // scene windows
-  const S = [['#s1', 0, 5.1], ['#s2', 4.9, 11.1], ['#s3', 10.9, 19.1], ['#s4', 18.9, 27.05], ['#s5', 27, 53], ['#s6', 52.95, 60.2]]
-  for (const [id, a, b] of S) $(id).style.opacity = (t >= a && t < b) ? 1 : 0
-  // wipes at boundaries
-  const W = [5, 11, 19, 27, 53]; let wx = -2600
-  for (const w of W) { const f = (t - (w - .3)) / .6; if (f > 0 && f < 1) wx = -2600 + inout(f) * (1920 + 2600 + 400) }
-  $('#wipe').style.left = wx + 'px'
+  pending.length = 0
+  const vis = {}
+  SCH.scenes.forEach(([n, a, b], i) => vis[n] = scenePose(IDS[n], t, a, b, i === 0, i === SCH.scenes.length - 1))
+  // streak across the boundaries between motion-graphics scenes
+  let sx = -600
+  for (const [n, a] of SCH.scenes.slice(1)) { const f = (t - (a - .28)) / .56; if (f > 0 && f < 1 && n !== 'real' && n !== 'end') sx = -600 + inout(f) * (1920 + 1000) }
+  $('#streak').style.left = sx + 'px'
 
-  if (t < 5.1) {
+  if (vis.title) {
     lanes($('#lanes1'), t, { x0: 960, ys: [770, 840, 905], alpha: ease(t / .8) * .9 })
-    rise($('#s1k'), t, .3); rise($('#s1t'), t, .6, .9, 80); rise($('#s1s'), t, 1.6)
+    kt('#s1k', t, .15, .04); letters($('#s1t'), t, .45); kt('#s1s', t, 1.5, .06)
+    $('#s1wrap').style.transform = `scale(${1 + .012 * t})`
   }
-  if (t >= 4.9 && t < 11.1) {
-    rise($('#s2h'), t, 5.2); stopgo($('#stopgo'), t, ease((t - 5.5) / .5)); rise($('#s2a'), t, 8.1); rise($('#s2b'), t, 8.6)
+  if (vis.problem) {
+    const a = SC.problem[0]
+    kt('#s2h', t, a + .1, .07); stopgo($('#stopgo'), t, ease((t - a - .5) / .5))
+    document.querySelectorAll('#s2a .kt').forEach((el, i) => kt(el, t, a + 3.0 + i * .2, .05))
+    document.querySelectorAll('#s2b .kt').forEach((el, i) => kt(el, t, a + 3.5 + i * .2, .05))
   }
-  if (t >= 10.9 && t < 19.1) {
-    rise($('#s3h'), t, 11.2)
-    const cv = $('#lanes3'); lanes(cv, t, { x0: 1000, ys: [560, 680, 800], alpha: ease((t - 11.6) / .6), labels: true, speed: 130, x1: 1040, xmin: 450 })
-    rise($('#s3c'), t, 13.6, .8, 60); rise($('#s3t'), t, 14.2)
-    const x = clamp((t - 16.2) / .5); $('#s3i1').style.opacity = x
+  if (vis.method) {
+    const a = SC.method[0]
+    kt('#s3h', t, a + .1, .07)
+    lanes($('#lanes3'), t, { x0: 1000, ys: [560, 680, 800], alpha: ease((t - a - .6) / .6), labels: true, speed: 130, x1: 1040, xmin: 450 })
+    const c = $('#s3c'), e = easeBack((t - a - 2.5) / .6); c.style.opacity = clamp(e * 2); c.style.transform = `translateY(${(1 - clamp(e, 0, 1.1)) * 60}px) scale(${.94 + .06 * clamp(e, 0, 1.05)})`
+    const x = clamp((t - a - 5.0) / .5), z0 = 1 + .1 * clamp((t - a - 2.5) / 2.5), z1 = 1 + .1 * clamp((t - a - 5) / 3)
+    $('#s3i0').style.transform = `scale(${z0})`; $('#s3i1').style.transform = `scale(${z1})`; $('#s3i1').style.opacity = x
     $('#s3q').innerHTML = x > .5 ? 'place: &hellip;into the stove' : 'grasp: &hellip;to the bowl'
+    document.querySelectorAll('#s3t .kt').forEach((el, i) => kt(el, t, a + 3.1 + i * .3, .035))
   }
-  if (t >= 18.9 && t < 27.05) {
-    const race = t < 23.6
-    rise($('#s4h'), t, 19.2)
-    ;['#s4clock', '#s4cl2', '#s4bars'].forEach(id => $(id).style.opacity = race ? ease((t - 19.6) / .5) : clamp(1 - (t - 23.6) / .3))
-    const f = inout(clamp((t - 19.9) / 3.4)), T = 10 ** (1 + f * (Math.log10(500) - 1))
-    $('#s4clock').textContent = (T < 100 ? T.toFixed(0) : Math.round(T)) + ' s'
-    document.querySelectorAll('#s4bars > div').forEach((row, i) => {
-      const v = srAt(RM[i][1], T); row.querySelector('i').style.width = v + '%'; row.querySelector('.rowval').textContent = v.toFixed(1) + '%'
-    })
-    $('#s4h').innerHTML = race ? 'LIBERO-PRO,<br><span class="grad">simulator never paused.</span>' : 'Moving objects:<br><span class="grad">stopping is failing.</span>'
-    const m = $('#s4m'); m.style.opacity = ease((t - 23.7) / .5)
-    const z = 1 + .05 * clamp((t - 23.7) / 3.3); $('#s4grid').style.transform = `scale(${z})`
+  if (vis.sim) {
+    const a = SC.sim[0], mv = 23.9, raceOn = t < mv
+    $('#s4h1').style.opacity = raceOn ? 1 : 1 - clamp((t - mv) / .15); kt('#s4h1', t, a + .1, .07)
+    $('#s4h2').style.opacity = t >= mv ? 1 : 0; kt('#s4h2', t, mv + .05, .07)
+    const r = $('#s4race'); r.style.opacity = raceOn ? ease((t - a - .3) / .4) : 1 - clamp((t - mv) / .25)
+    r.style.transform = `translateX(${raceOn ? 0 : -inout((t - mv) / .35) * 80}px)`
+    race(t)
+    document.querySelectorAll('#s4bars > div').forEach((row, i) => { const e = ease((t - a - .3 - i * .06) / .4); row.style.opacity = e; row.style.transform = `translateX(${(1 - e) * 60}px)` })
+    const m = $('#s4m'); m.style.opacity = t >= mv ? 1 : 0
+    m.querySelectorAll('.kt').forEach((el, i) => kt(el, t, mv + .5 + i * .15, .05))
+    simSlots(t)
   }
-  if (t >= 27 && t < 53) {
-    const cur = parts.find(q => t >= q.a && t < q.b) || parts[parts.length - 1]
-    $('#s5title').textContent = cur.tk.title; $('#s5n').textContent = cur.tk.n
-    $('#s5speed').innerHTML = cur.p.speed.toFixed(cur.p.speed % 1 ? (cur.p.speed * 100 % 10 ? 2 : 1) : 0).replace(/\.?0+$/, '') + '&times; speed'
-    $('#s5cap').textContent = cur.p.caption
-    const first = cur === parts.find(q => q.tk === cur.tk)
-    const tIn = t - (first ? cur.a : cur.a - .0)
-    rise($('#s5p'), t, (parts.find(q => q.tk === cur.tk)).a + .15, .5, -30)
-    rise($('#s5c'), t, cur.a + .25, .5, 30)
-    const src = cur.p.from + (t - cur.a) * cur.p.speed
-    $('#s5t').textContent = 'xArm6 · ' + src.toFixed(1) + ' s'
+  if (vis.real) realScene(t)
+  if (vis.end) {
+    const a = SC.end[0]
+    document.querySelectorAll('#s6g .r6').forEach((r, i) => r.querySelectorAll('.kt').forEach((el, j) => kt(el, t, a + .5 + i * BEAT + j * .12, .05, .45)))
+    const e = $('#s6end'), tE = 57; e.style.opacity = ease((t - tE) / .45); e.style.transform = `scale(${1.04 - .04 * ease((t - tE) / .8)})`
+    letters($('#s6t'), t, tE + .05); kt('#s6a', t, tE + .5, .03); kt('#s6b', t, tE + .8, .03); kt('#s6c', t, tE + 1.0, .03)
+    $('#s6g').style.transform = `scale(${1 + .01 * (t - a)})`
   }
-  if (t >= 52.95) {
-    counters(t, 53.3)
-    $('#s6end').style.opacity = ease((t - 57.2) / .6)
-  }
+  return Promise.all(pending).then(() => pending.length ? render(t) : 0)
 }
 window.render = render
 </script>

@@ -1,20 +1,83 @@
 {
   "fps": 30,
   "duration": 60,
+  "beat": 0.5,
+  "_doc": "Scenes in seconds. Real shots are timed in beats: a shot lasts beats*beat s and plays source seconds [from, from + beats*beat*speed]. Sim clips fill named slots in the sim scene from t0 to t1 (seconds); a slot shows its still while src is null. focus/at/track coordinates are source pixels. Music hits are read from this file.",
+  "scenes": [["title", 0, 5], ["problem", 5, 11], ["method", 11, 19], ["sim", 19, 27], ["real", 27, 53], ["end", 53, 60]],
+  "dirs": {"real": "~/bl61/workspace/robolive_demo", "sim": "assets/video/sim"},
+  "tasks": {
+    "cube": {"n": 1, "title": "Put the blue cube in the bowl"},
+    "corn": {"n": 2, "title": "Put the corn in the bowl"},
+    "push": {"n": 3, "title": "Push the battery"},
+    "rotate": {"n": 4, "title": "Rotate the T block"},
+    "point": {"n": 5, "title": "Point the T block toward the battery"}
+  },
+  "tracks": {
+    "cube": [[8.4, 944, 630], [8.75, 1039, 500], [9.0, 1008, 472], [9.25, 1014, 483], [9.5, 1021, 483], [15.25, 1011, 483], [15.6, 1060, 490], [15.9, 860, 525], [16.0, 699, 540], [16.25, 690, 570], [31.0, 694, 572], [33.0, 697, 570], [34.0, 699, 530], [36.0, 704, 467]],
+    "push_battery": [[17.0, 757, 560], [20.0, 740, 570], [24.0, 711, 585]]
+  },
   "real": [
-    {"task": "cube", "n": 1, "title": "Put the blue cube in the bowl", "parts": [
-      {"src": "IMG_7954.MOV", "from": 7, "to": 17, "speed": 2.5, "caption": "A person moves the cube. RoboLive re-targets on the fly."},
-      {"src": "IMG_7954.MOV", "from": 41, "to": 46, "speed": 2.5, "caption": "In the bowl, among five distractors."}]},
-    {"task": "corn", "n": 2, "title": "Put the corn in the bowl", "parts": [
-      {"src": "IMG_7962.MOV", "from": 4, "to": 10, "speed": 2.0, "caption": "The corn is taken away mid-reach."},
-      {"src": "IMG_7962.MOV", "from": 44, "to": 51, "speed": 2.333, "caption": "Moved twice by hand, still placed."}]},
-    {"task": "push", "n": 3, "title": "Push the battery", "parts": [
-      {"src": "IMG_7959.MOV", "from": 16, "to": 25, "speed": 2.25, "caption": "Pushing, a motion block beyond pick and place."}]},
-    {"task": "rotate", "n": 4, "title": "Rotate the T block", "parts": [
-      {"src": "IMG_7968.MOV", "from": 10, "to": 31, "speed": 5.25, "caption": "Turning a flat, symmetric object."}]},
-    {"task": "point", "n": 5, "title": "Point the T block toward the battery", "parts": [
-      {"src": "IMG_7975.mov", "from": 16, "to": 24, "speed": 2.0, "caption": "A person moves the battery. The arm re-aims."},
-      {"src": "IMG_7975.mov", "from": 30, "to": 37, "speed": 3.5, "caption": "A relational goal, read from attention."}]}
+    {"layout": "grid", "beats": 4, "caption": "Zero-shot on a real xArm6", "sub": "no real-robot data, all four clips at 2× speed", "panels": [
+      {"task": "cube", "src": "IMG_7954.MOV", "from": 3, "speed": 2},
+      {"task": "corn", "src": "IMG_7962.MOV", "from": 38, "speed": 2},
+      {"task": "push", "src": "IMG_7959.MOV", "from": 17, "speed": 2},
+      {"task": "point", "src": "IMG_7975.mov", "from": 21, "speed": 2}]},
+    {"layout": "full", "beats": 4, "enter": "expand", "caption": "Someone moves the cube mid-task.", "panels": [
+      {"task": "cube", "src": "IMG_7954.MOV", "from": 7, "speed": 2, "zoom": {"beat": 2.5, "to": 1.3, "focus": [940, 520]},
+       "rings": [{"track": "cube", "from": 8.4, "to": 11, "label": "moved by hand"}]}]},
+    {"layout": "full", "beats": 3, "caption": "Moved again, to the far side of the T block.", "panels": [
+      {"task": "cube", "src": "IMG_7954.MOV", "from": 14, "speed": 2, "focus": [820, 470],
+       "rings": [{"track": "cube", "from": 16.1, "to": 17, "label": "new spot"}]}]},
+    {"layout": "full", "beats": 3, "caption": "The arm comes to the new spot and grasps.", "panels": [
+      {"task": "cube", "src": "IMG_7954.MOV", "from": 27, "speed": 4, "zoom": {"beat": 0, "to": 1.45, "focus": [700, 520]},
+       "rings": [{"track": "cube", "from": 31.2, "to": 33, "label": "grasp"}]}]},
+    {"layout": "full", "beats": 2, "caption": "In the bowl, among five distractors.", "panels": [
+      {"task": "cube", "src": "IMG_7954.MOV", "from": 42.5, "speed": 2, "focus": [800, 470],
+       "rings": [{"at": [899, 462], "from": 44.2, "to": 46, "label": "in the bowl"}]}]},
+
+    {"layout": "full", "beats": 4, "caption": "Someone takes the corn away mid-reach.", "panels": [
+      {"task": "corn", "src": "IMG_7962.MOV", "from": 4.5, "speed": 2, "zoom": {"beat": 2, "to": 1.25, "focus": [820, 560]},
+       "rings": [{"at": [690, 586], "from": 7.9, "to": 9, "label": "moved by hand"}]}]},
+    {"layout": "split", "beats": 4, "caption": "Moved twice more by hand.", "panels": [
+      {"task": "corn", "label": "second move", "src": "IMG_7962.MOV", "from": 13, "speed": 2, "focus": [720, 440],
+       "rings": [{"at": [700, 415], "from": 16.6, "to": 17, "label": "here"}]},
+      {"task": "corn", "label": "third move", "src": "IMG_7962.MOV", "from": 23, "speed": 2, "focus": [800, 470],
+       "rings": [{"at": [857, 615], "from": 26.4, "to": 27, "label": "here"}]}]},
+    {"layout": "full", "beats": 2, "caption": "Grasped where it was left.", "panels": [
+      {"task": "corn", "src": "IMG_7962.MOV", "from": 38, "speed": 4, "zoom": {"beat": 0, "to": 1.4, "focus": [870, 560]}}]},
+    {"layout": "full", "beats": 2, "caption": "Placed in the bowl.", "panels": [
+      {"task": "corn", "src": "IMG_7962.MOV", "from": 49.5, "speed": 3, "focus": [880, 450],
+       "rings": [{"at": [890, 432], "from": 51.3, "to": 53, "label": "in the bowl"}]}]},
+
+    {"layout": "split", "beats": 8, "caption": "Beyond pick and place: pushing and turning.", "panels": [
+      {"task": "push", "src": "IMG_7959.MOV", "from": 17, "speed": 2, "focus": [730, 440],
+       "rings": [{"track": "push_battery", "from": 17, "to": 25, "label": "battery"}]},
+      {"task": "rotate", "src": "IMG_7968.MOV", "from": 11, "speed": 5, "focus": [640, 400],
+       "rings": [{"at": [640, 480], "from": 11, "to": 31, "arc": true, "r": 120, "label": "T block"}]}]},
+
+    {"layout": "full", "beats": 4, "caption": "Someone moves the battery, shown in real time.", "panels": [
+      {"task": "point", "src": "IMG_7975.mov", "from": 21.4, "speed": 1, "focus": [700, 470],
+       "rings": [{"at": [753, 636], "from": 22.95, "to": 22.95, "label": "moved"}]}]},
+    {"layout": "full", "beats": 4, "caption": "Moved again. The arm re-aims the T block.", "panels": [
+      {"task": "point", "src": "IMG_7975.mov", "from": 27, "speed": 2, "zoom": {"beat": 1.5, "to": 1.25, "focus": [720, 480]},
+       "rings": [{"at": [860, 540], "from": 28.3, "to": 31, "label": "battery"}]}]},
+    {"layout": "full", "beats": 4, "caption": "Moved a third time. The arm re-aims again.", "panels": [
+      {"task": "point", "src": "IMG_7975.mov", "from": 32, "speed": 3, "focus": [720, 480],
+       "rings": [{"at": [741, 622], "from": 34.2, "to": 38, "label": "battery"}]}]},
+
+    {"layout": "mosaic", "beats": 4, "caption": "Five tasks. Zero real-robot data.", "sub": "last two seconds of each run, 1× speed", "panels": [
+      {"task": "cube", "src": "IMG_7954.MOV", "from": 44.5, "speed": 1, "focus": [820, 460]},
+      {"task": "corn", "src": "IMG_7962.MOV", "from": 51.5, "speed": 1, "focus": [820, 450]},
+      {"task": "push", "src": "IMG_7959.MOV", "from": 25, "speed": 1, "focus": [740, 470]},
+      {"task": "rotate", "src": "IMG_7968.MOV", "from": 31, "speed": 1, "focus": [680, 430]},
+      {"task": "point", "src": "IMG_7975.mov", "from": 36.5, "speed": 1, "focus": [720, 470]}]}
   ],
-  "real_start": 27
+  "sim": [
+    {"slot": "race_0", "src": "libero_goal_t1.mp4", "fps": 10, "dur": 7.6, "success_s": 7.55, "label": "put the bowl on the stove", "t0": 19.5, "t1": 24.1, "from": 0, "speed": 2, "crop": [0, 0, 512, 512]},
+    {"slot": "race_1", "src": "libero_goal_swap_t7.mp4", "fps": 10, "dur": 6.1, "success_s": 6.05, "label": "Turn on the stove", "t0": 19.5, "t1": 24.1, "from": 0, "speed": 2, "crop": [0, 0, 512, 512]},
+    {"slot": "race_2", "src": "libero_object_t9.mp4", "fps": 10, "dur": 8.6, "success_s": 8.55, "label": "pick up the orange juice and place it in the basket", "t0": 19.5, "t1": 24.1, "from": 0, "speed": 2, "crop": [0, 0, 512, 512]},
+    {"slot": "race_3", "src": "libero_spatial_t5.mp4", "fps": 10, "dur": 7.6, "success_s": 7.55, "label": "pick up the black bowl on the ramekin and place it on the plate", "t0": 19.5, "t1": 24.1, "from": 0, "speed": 2, "crop": [0, 0, 512, 512]},
+    {"slot": "moving_0", "src": "conveyor_01_alphabet_soup_to_basket-x1-s0.mp4", "fps": 10, "dur": 6.7, "label": "pick up the alphabet soup from the conveyor belt and place it in the basket", "t0": 23.9, "t1": 27.1, "from": 0.3, "speed": 2, "crop": [0, 0, 512, 512], "pip": [512, 0, 512, 512], "still": "assets/img/dyn_conveyor_0.jpg"},
+    {"slot": "moving_1", "src": "carousel_03_alphabet_soup_to_basket-x1.5-s0.mp4", "fps": 10, "dur": 6.9, "label": "pick up the alphabet soup from the rotating platform and place it in the basket", "t0": 23.9, "t1": 27.1, "from": 0.4, "speed": 2, "crop": [0, 0, 512, 512], "pip": [512, 0, 512, 512], "still": "assets/img/dyn_carousel_0.jpg"}
+  ]
 }
