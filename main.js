@@ -117,6 +117,7 @@ $$('.stats .stat, .duo > .card').forEach((c, i) => c.style.setProperty('--d', (i
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return
   e.target.classList.add('in'); io.unobserve(e.target)
+  setTimeout(() => e.target.style.removeProperty('--d'), 900)
   e.target.dispatchEvent(new CustomEvent('reveal'))
 }), { threshold: .12 })
 $$('.reveal').forEach(r => io.observe(r))
@@ -376,6 +377,7 @@ getJSON('assets/video/sim/libero.json').then(list => {
   $$('#galFilters .seg').forEach(seg => $$('button', seg).forEach(b => b.addEventListener('click', () => {
     $$('button', seg).forEach(x => x.classList.toggle('on', x === b)); F[seg.dataset.f] = b.dataset.v
     cards.forEach(c => c.classList.toggle('hide', !((F.fam === 'all' || c.dataset.fam === F.fam) && (F.var === 'all' || c.dataset.var === F.var))))
+    $('#galEmpty').hidden = cards.some(c => !c.classList.contains('hide'))
   })))
 }).catch(() => {})
 getJSON('assets/video/sim/moving.json').then(list => {

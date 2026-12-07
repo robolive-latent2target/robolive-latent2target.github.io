@@ -141,7 +141,7 @@ code { font-size: .86em; background: var(--sky); padding: 1px 6px; border-radius
 .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 34px }
 .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 16px; display: flex;
         flex-direction: column-reverse; gap: 6px; transition: transform .25s, box-shadow .25s }
-.stat:hover { transform: translateY(-4px); box-shadow: var(--shadow) }
+.stat.in:hover { transform: translateY(-4px); box-shadow: var(--shadow) }
 .stat dd { font-family: var(--display); font-weight: 800; font-size: 38px; letter-spacing: -1.5px; line-height: 1; color: var(--navy) }
 .stat dt { font-size: 13.5px; color: var(--ink2); line-height: 1.35 }
 
@@ -340,13 +340,14 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .rt-bar em b { color: var(--ink); font-weight: 600 }
 
 /* ------------------------------------------------------------------ video cards: gallery, moving, deployed */
+.gal-empty { color: var(--muted); font-size: 15px; padding: 30px 0; text-align: center }
 .filters { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 20px }
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
 .mov-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
 .vcard { width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); cursor: pointer;
          transition: transform .25s, box-shadow .25s, opacity .3s; text-align: left; font: inherit; color: inherit; padding: 0; display: flex;
          flex-direction: column; align-items: stretch }
-.vcard:hover, .vcard:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(14, 23, 38, .14) }
+.vcard:hover, .vcard:focus-visible, .vcard.in:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(14, 23, 38, .14) }
 .vcard.hide { display: none }
 .vcard .vm { width: 100%; position: relative; aspect-ratio: 2 / 1; background: #0e1726; overflow: hidden }
 .vcard .vm img, .vcard .vm video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
@@ -435,9 +436,11 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .lightbox img, .lightbox video { max-width: 96vw; max-height: 88vh; box-shadow: 0 30px 80px rgba(0, 0, 0, .15); border-radius: 10px; background: #fff }
 .lightbox video { background: #000; width: min(1100px, 96vw) }
 .lightbox [hidden] { display: none }
+.lightbox:not(.on) .lb-close { visibility: hidden }
 .lb-close { position: absolute; right: 18px; top: 18px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: #fff;
             font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink) }
 .lb-cap { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-weight: 600; font-size: 15px; padding: 0 16px }
+.lb-cap::first-letter { text-transform: uppercase }
 
 /* ------------------------------------------------------------------ reveal */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1);
