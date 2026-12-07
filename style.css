@@ -524,3 +524,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
           background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 4px 8px 4px 6px; white-space: nowrap }
 .nos li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; flex: none;
                   background: #fdecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.5 4.5l5 5M9.5 4.5l-5 5' stroke='%23e0452e' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat }
+
+.authors a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .25s, color .2s }
+.authors a:hover { color: var(--blue); background-size: 100% 1.5px }
