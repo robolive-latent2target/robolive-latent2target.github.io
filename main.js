@@ -99,12 +99,6 @@ const inView = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: [0, .45, .8] })
 
 /* ------------------------------------------------------------------ 20 Hz page clock, nav, progress */
-let ticks = 0
-setInterval(() => {
-  ticks++
-  $('#navTick').textContent = String(ticks).padStart(4, '0')
-  $('#footTick').textContent = ticks.toLocaleString()
-}, 50)
 const onScroll = () => {
   $('#nav').classList.toggle('scrolled', scrollY > 10)
   const h = document.documentElement.scrollHeight - innerHeight
