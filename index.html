@@ -21,7 +21,6 @@
   <div class="nav-links">
     <a href="#race">Results</a>
     <a href="#rollouts">Rollouts</a>
-    <a href="#why">Why</a>
     <a href="#how">Method</a>
     <a href="#probe">Latent2Target</a>
     <a href="#real">Real robot</a>
@@ -139,41 +138,9 @@
   <p class="note reveal">Rollouts from an earlier version of RoboLive.</p>
 </section>
 
-<section class="section" id="why">
-  <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">03</span>Where the time goes</p>
-    <h2>Stop and think, or keep moving.</h2>
-    <p class="lede">Agentic baselines freeze the arm while the model decodes, then run a short move toward where the object <em>was</em>. RoboLive keeps a 20&nbsp;Hz control loop running and refreshes the target from attention four to five times per second. Press play, scrub, or switch to a moving target.</p>
-  </div>
-  <div class="why reveal" id="whyBox">
-    <div class="why-top">
-      <button class="play" id="whyPlay" aria-label="Play the comparison"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-      <input type="range" id="whyRange" min="0" max="1000" value="0" aria-label="Schematic time">
-      <div class="seg" id="whySeg"><button class="on" data-m="still">still target</button><button data-m="move">moving target</button></div>
-    </div>
-    <div class="why-lane" data-k="agent">
-      <div class="why-head"><b>Stop-and-think agent</b><span class="why-state" id="whyStateA">thinking</span></div>
-      <div class="why-body">
-        <canvas class="why-scene" aria-hidden="true"></canvas>
-        <div class="why-track"><canvas aria-hidden="true"></canvas>
-          <div class="why-keys"><span><i class="k-think"></i>model decodes, arm idle</span><span><i class="k-move"></i>short move</span></div></div>
-      </div>
-    </div>
-    <div class="why-lane" data-k="live">
-      <div class="why-head"><b>RoboLive</b><span class="why-state" id="whyStateL">composing</span></div>
-      <div class="why-body">
-        <canvas class="why-scene" aria-hidden="true"></canvas>
-        <div class="why-track"><canvas aria-hidden="true"></canvas>
-          <div class="why-keys"><span><i class="sw sw-or"></i>compose</span><span><i class="sw sw-gr"></i>Latent2Target read</span><span><i class="sw sw-bl"></i>20 Hz tick</span></div></div>
-      </div>
-    </div>
-    <p class="note">Schematic, not to scale. Dashed ring: where the agent last saw the object. Green reticle: the latest Latent2Target read. Measured on LIBERO-PRO, the arm idles 5.5&nbsp;s per success with RoboLive and 47.3&nbsp;s with CaPtain, the lowest among the baselines.</p>
-  </div>
-</section>
-
 <section class="section tint" id="how">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">04</span>How it works</p>
+    <p class="kicker"><span class="kn">03</span>How it works</p>
     <h2>Three loops, three clocks, and none waits for another.</h2>
     <p class="lede">The frozen VLM decides <em>what</em> to do only at events. Latent2Target reads <em>where</em> from the same VLM's attention four to five times per second. The 20&nbsp;Hz controller decides <em>how</em> and never stops.</p>
   </div>
@@ -199,7 +166,7 @@
 
 <section class="section" id="probe">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">05</span>Latent2Target</p>
+    <p class="kicker"><span class="kn">04</span>Latent2Target</p>
     <h2>The VLM already knows where. We just read it.</h2>
     <p class="lede">After a single prefill, the frozen VLM's attention concentrates on the object a query refers to. The query follows the action, so the same object is a target during a grasp and the receptacle becomes the target during a place.</p>
   </div>
@@ -259,7 +226,7 @@
 
 <section class="section tint" id="real">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">06</span>Real robot, zero-shot</p>
+    <p class="kicker"><span class="kn">05</span>Real robot, zero-shot</p>
     <h2>Trained only in simulation. Deployed on an xArm6 as is.</h2>
     <p class="lede">No real-robot data, no fine-tuning. People move the target mid-task and the robot follows. Pick a run.</p>
   </div>
@@ -294,7 +261,7 @@
 
 <section class="section" id="moving">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">07</span>Moving objects</p>
+    <p class="kicker"><span class="kn">06</span>Moving objects</p>
     <h2>When the world moves during a model call, stopping is failing.</h2>
     <p class="lede">20 conveyor and carousel tasks, with targets at 1.5 to 3.8&nbsp;cm/s at nominal speed. Every agentic baseline solves none of the moving episodes, and neither does DynamicVLA.</p>
   </div>
@@ -312,7 +279,7 @@
 
 <section class="section tint" id="robust">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="kn">08</span>Robustness</p>
+    <p class="kicker"><span class="kn">07</span>Robustness</p>
     <h2>Perturbed language, objects, layouts, and goals.</h2>
     <p class="lede">Success at 100&nbsp;s on LIBERO-PRO by suite family and perturbation. Hover a cell.</p>
   </div>
